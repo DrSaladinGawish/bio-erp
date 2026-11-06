@@ -423,6 +423,110 @@ NON_THESIS: list[dict] = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Grounded Theory metadata (Chapter 3 / methodology)
+# ---------------------------------------------------------------------------
+# The five categories are Strauss & Corbin's paradigm model as operationalised
+# by Mehrabanpour, Hejazi & Ramezanian (2024). They describe the *architecture*
+# that responds to the phenomenon, not individual techniques: the 11 erp /
+# 18 inference split is a property of the architecture, so a per-technique
+# category assignment would be contradictory.
+#
+# ``components`` below are BIO-ERP architectural components named from the
+# thesis mapping. The paper's 69 verbatim component labels were NOT transcribed
+# because the DOI could not be resolved from the build environment (see
+# ``_meta.gt_note``); only the user-supplied architecture mapping is asserted.
+GT_CITATION = (
+    "Mehrabanpour, M., Hejazi, R., & Ramezanian, M. (2024). "
+    "[Grounded theory model of the components and concepts of accounting and "
+    "auditing]. Accounting and Auditing Review, 31(4), 817-849. "
+    "https://doi.org/10.22059/ACCTGREV.2024.375432.1008940"
+)
+
+GT_NOTE = (
+    "The paper reports 69 components and 176 concepts across these 5 "
+    "categories. Its verbatim component labels were not transcribed because "
+    "the DOI did not resolve from the build environment (Crossref 404, "
+    "publisher unreachable). 'components' here therefore lists only the "
+    "BIO-ERP architectural components instantiated by the thesis mapping; "
+    "substitute paper-verbatim labels once the PDF/component list is supplied."
+)
+
+GT_FRAMEWORK: dict[str, dict[str, object]] = {
+    "causal_conditions": {
+        "components": [
+            "Complexity of financial and cost data",
+            "Technological evolution (AI / NLP capability shift)",
+        ],
+        "bio_erp_mapping": (
+            "The phenomenon that justifies the Evidence Factory: structured "
+            "transactional cost and financial data are too voluminous and "
+            "interdependent for unaided analysis, while mature NLP/ML tooling "
+            "now makes semantic inference feasible. Together these conditions "
+            "motivate a two-layer architecture rather than either an ERP report "
+            "or an AI model alone."
+        ),
+    },
+    "contextual_conditions": {
+        "components": [
+            "BIO-ERP_2 IT infrastructure (Component 7)",
+        ],
+        "bio_erp_mapping": (
+            "BIO-ERP_2 is the organisational and technical context in which the "
+            "phenomenon is observed: FastAPI routers, PostgreSQL transactional "
+            "schema, SQLAlchemy async sessions, and the 20 strategic organ "
+            "mount points. This context supplies the structured inputs and the "
+            "deployment surface on which the Evidence Factory runs."
+        ),
+    },
+    "development_strategies": {
+        "components": [
+            "scm_evidence_bridge ERP-layer evidence factory",
+            "Deterministic adapters over organ endpoints (11 ERP-layer techniques)",
+        ],
+        "bio_erp_mapping": (
+            "The action taken in context: the scm_evidence_bridge executes the 11 "
+            "ERP-layer techniques as deterministic adapters "
+            "(fetch_cost_driver_evidence, fetch_value_chain_evidence, "
+            "fetch_target_costing_evidence, fetch_scm_meta_evidence, "
+            "fetch_or_monte_carlo_evidence, fetch_eva_evidence + "
+            "fetch_dcf_evidence, fetch_vrio_evidence, fetch_continuous_audit_evidence, "
+            "fetch_data_quality_evidence, fetch_bsc_evidence, "
+            "fetch_environmental_accounting_evidence) and normalise their output "
+            "into a common evidence envelope."
+        ),
+    },
+    "intervening_conditions": {
+        "components": [
+            "Cognitive boundary of deterministic computation",
+            "Technological boundary requiring semantic / probabilistic reasoning",
+        ],
+        "bio_erp_mapping": (
+            "The structural conditions that mediate the strategy: techniques "
+            "whose meaning depends on unstructured narrative, expert judgement, "
+            "or probabilistic modelling cannot be reduced to deterministic SQL. "
+            "This boundary forces the remaining 18 techniques into the "
+            "SCM_AI_Research inference layer, so the ERP acts as evidence "
+            "factory and the research layer performs inference."
+        ),
+    },
+    "outcomes": {
+        "components": [
+            "collect_all_evidence() evidence JSON",
+            "POST /api/v1/scm-diagnosis/meta/diagnose diagnosis output",
+        ],
+        "bio_erp_mapping": (
+            "The consequence of the strategy: collect_all_evidence() emits one "
+            "provenance-stamped JSON envelope covering all 29 frozen techniques "
+            "(11 erp + 18 inference), which "
+            "POST /api/v1/scm-diagnosis/meta/diagnose consumes to produce the "
+            "diagnosis, layer attribution, and no_data/error accounting used in "
+            "the thesis evaluation."
+        ),
+    },
+}
+
+
 def sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
@@ -485,7 +589,7 @@ def build_registry(frozen_path: Path, frozen_raw: bytes) -> dict:
 
     return {
         "_meta": {
-            "schema_version": "2.0",
+            "schema_version": "2.1",
             "generator": "scripts/generate_technique_registry.py",
             "generated_at": date.today().isoformat(),
             "authority": "frozen thesis technique list — do not hand edit",
@@ -500,6 +604,9 @@ def build_registry(frozen_path: Path, frozen_raw: bytes) -> dict:
             },
             "erp_layer_count": len(erp_ids),
             "inference_layer_count": len(inference_ids),
+            "gt_framework": GT_FRAMEWORK,
+            "gt_citation": GT_CITATION,
+            "gt_note": GT_NOTE,
         },
         "techniques": generated,
         "techniques_not_in_thesis": [
