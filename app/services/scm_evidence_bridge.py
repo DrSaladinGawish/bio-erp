@@ -88,6 +88,10 @@ class EvidenceSource(BaseModel):
     status: str = Field(..., description="'ok' | 'no_data' | 'error'")
     metrics: list[EvidenceMetric] = Field(default_factory=list)
     detail: str | None = None
+    # G13 transparency: full route this source's evidence came from (or the
+    # technique-level route when the adapter did not run). Optional and last,
+    # so existing serialized payloads stay valid.
+    endpoint: str | None = None
 
 
 class TechniqueEvidence(BaseModel):
@@ -119,6 +123,10 @@ class DataQualityReport(BaseModel):
     overall_quality_score: float = Field(..., ge=0.0, le=100.0)
     pass_threshold: bool
     fetched_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    # G9 transparency additions (optional, backward compatible):
+    rows_skipped: dict[str, int] = Field(default_factory=dict)
+    inputs_defaulted: list[str] = Field(default_factory=list)
+    quality_threshold_used: float | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -166,6 +174,22 @@ def _endpoint_for(r: dict) -> str | None:
     if not mount or not endpoints:
         return None
     return f"{mount}{endpoints[0]['path']}"
+
+
+def _endpoint_path_for(r: dict, role: str) -> str | None:
+    """Full route for one of a technique's endpoints, honouring endpoint mounts.
+
+    Schema 2.1 carries a single technique-level ``organ``/``mount``. When an
+    endpoint that evidences the technique is hosted under a different organ
+    (T04's cross-technique meta-analysis lives in scm_diagnosis_organ, not
+    cost_management_organ), the generated registry annotates that endpoint with
+    optional ``mount``/``organ`` keys. Those keys win over the technique-level
+    mount; absent them, the technique-level mount applies.
+    """
+    for ep in r.get("endpoints") or []:
+        if ep.get("role") == role:
+            return f"{ep.get('mount') or r.get('mount')}{ep['path']}"
+    return None
 
 
 def _base(
@@ -227,6 +251,123 @@ def _safe_div(numerator: float, denominator: float) -> float:
 
 
 # ---------------------------------------------------------------------------
+# Input validity shared rules (G9 / Round 4 R4-1)
+# ---------------------------------------------------------------------------
+# "Missing" means: key/value absent, None, empty string, empty container, or a
+# container whose rows are ALL blank/invalid. An explicitly provided 0, 0.0 or
+# False is a VALUE, never blank. "Invalid" means the adapter's own validity
+# rule rejects the value (e.g. T05 iterations <= 0, a non-numeric score, a
+# driver whose type is neither structural nor executional). Both give
+# no_data; the note always says which ("missing input" / "invalid value") and
+# names the inputs. No adapter may raise KeyError/TypeError outward.
+
+
+def _is_blank(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    if isinstance(value, (list, tuple, dict, set)):
+        return len(value) == 0
+    return False
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _blank_names(pairs: tuple[tuple[str, Any], ...]) -> list[str]:
+    return [name for name, value in pairs if _is_blank(value)]
+
+
+def _no_data_missing(tid: str, names: list[str]) -> TechniqueEvidence:
+    return _base(
+        tid,
+        status="no_data",
+        note="missing input: " + ", ".join(sorted(names)),
+    )
+
+
+def _no_data_invalid(tid: str, detail: str) -> TechniqueEvidence:
+    return _base(tid, status="no_data", note="invalid value: " + detail)
+
+
+def _clean_rows(
+    rows: list[dict],
+    required: tuple[str, ...],
+    *,
+    numeric: tuple[str, ...] = (),
+    allow_empty: tuple[str, ...] = (),
+    row_rule=None,
+) -> tuple[list[dict], int, list[str]]:
+    """Drop whole rows that lack or blank a required key; count them.
+
+    ``required`` lists the keys the adapter's code actually reads (owner
+    verified), not the docstring. ``numeric`` adds a real-number check.
+    ``allow_empty`` lists keys whose EMPTY LIST is a legitimate value (T08
+    findings / recommendations); presence is still required. ``row_rule`` is
+    an optional per-row callable returning an optional rejection reason.
+    """
+    valid: list[dict] = []
+    skipped = 0
+    reasons: list[str] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            skipped += 1
+            reasons.append("row is not an object")
+            continue
+        reject = None
+        for key in required:
+            if key not in row:
+                reject = f"missing row key: {key}"
+                break
+            value = row[key]
+            if key in allow_empty:
+                if value is None or isinstance(value, str) and value.strip() == "":
+                    reject = f"blank row key: {key}"
+                    break
+                continue
+            if _is_blank(value):
+                reject = f"blank row key: {key}"
+                break
+            if key in numeric and not _is_number(value):
+                reject = f"non-numeric row key: {key}"
+                break
+        if reject is None and row_rule is not None:
+            reject = row_rule(row)
+        if reject is None:
+            valid.append(row)
+        else:
+            skipped += 1
+            reasons.append(reject)
+    return valid, skipped, reasons
+
+
+def _rows_no_data(
+    tid: str, input_name: str, skipped: int, reasons: list[str]
+) -> TechniqueEvidence:
+    sample = "; ".join(dict.fromkeys(reasons[:3]))
+    return _no_data_invalid(
+        tid,
+        f"{input_name}: all rows dropped (rows_skipped={skipped})"
+        + (f"; {sample}" if sample else ""),
+    )
+
+
+def _skipped_metric(skipped: int) -> EvidenceMetric | None:
+    return EvidenceMetric(name="rows_skipped", value=skipped) if skipped else None
+
+
+def _defaulted_metric(names: list[str]) -> EvidenceMetric | None:
+    return (
+        EvidenceMetric(name="inputs_defaulted", value=sorted(names))
+        if names
+        else None
+    )
+
+
+
+# ---------------------------------------------------------------------------
 # T01 - Activity-Based Costing (ABC)
 # ---------------------------------------------------------------------------
 
@@ -239,8 +380,32 @@ def fetch_abc_evidence(
     """activity_data: list of {"activity": str, "cost": float, "driver_qty": float}."""
     r = _reg("T01")
     try:
+        missing = _blank_names(
+            (
+                ("activity_data", activity_data),
+                ("cost_pool_total", cost_pool_total),
+                ("cost_driver_quantity", cost_driver_quantity),
+            )
+        )
+        if missing:
+            return _no_data_missing("T01", missing)
+        for name, value in (
+            ("cost_pool_total", cost_pool_total),
+            ("cost_driver_quantity", cost_driver_quantity),
+        ):
+            if not _is_number(value):
+                return _no_data_invalid("T01", f"{name} must be numeric")
+        if not isinstance(activity_data, (list, tuple)):
+            return _no_data_invalid("T01", "activity_data must be a list of rows")
+        # Owner-verified required row key: "cost" only (docstring also mentions
+        # activity/driver_qty, which the computation never reads).
+        rows, skipped, reasons = _clean_rows(
+            activity_data, required=("cost",), numeric=("cost",)
+        )
+        if not rows:
+            return _rows_no_data("T01", "activity_data", skipped, reasons)
         driver_rate = _safe_div(cost_pool_total, cost_driver_quantity)
-        total_allocated = sum(a.get("cost", 0) for a in activity_data)
+        total_allocated = sum(row["cost"] for row in rows)
         return _base(
             "T01",
             status="ok",
@@ -251,7 +416,8 @@ def fetch_abc_evidence(
                 EvidenceMetric(
                     name="total_allocated_overhead", value=round(total_allocated, 2)
                 ),
-                EvidenceMetric(name="activity_count", value=len(activity_data)),
+                EvidenceMetric(name="activity_count", value=len(rows)),
+                *([m] if (m := _skipped_metric(skipped)) else []),
             ],
             raw_summary={
                 "cost_pool_total": cost_pool_total,
@@ -276,14 +442,32 @@ def fetch_value_chain_evidence(
     """Activities: list of {"name": str, "cost": float, "value_added": float}."""
     r = _reg("T02")
     try:
+        missing = _blank_names(
+            (("primary_activities", primary_activities), ("support_activities", support_activities))
+        )
+        if missing:
+            return _no_data_missing("T02", missing)
+        for name, value in (
+            ("primary_activities", primary_activities),
+            ("support_activities", support_activities),
+        ):
+            if not isinstance(value, (list, tuple)):
+                return _no_data_invalid("T02", f"{name} must be a list of rows")
         activities = list(primary_activities) + list(support_activities)
-        total_cost = sum(a["cost"] for a in activities)
-        total_value = sum(a["value_added"] for a in activities)
+        # Owner-verified required row keys: name, cost, value_added.
+        rows, skipped, reasons = _clean_rows(
+            activities,
+            required=("name", "cost", "value_added"),
+            numeric=("cost", "value_added"),
+        )
+        if not rows:
+            return _rows_no_data("T02", "primary/support activities", skipped, reasons)
+        total_cost = sum(row["cost"] for row in rows)
+        total_value = sum(row["value_added"] for row in rows)
         high_leverage = [
-            a["name"]
-            for a in activities
-            if a.get("cost", 0) > 0
-            and _safe_div(a.get("value_added", 0), a.get("cost", 0)) > 1.5
+            row["name"]
+            for row in rows
+            if row["cost"] > 0 and _safe_div(row["value_added"], row["cost"]) > 1.5
         ]
         return _base(
             "T02",
@@ -298,6 +482,7 @@ def fetch_value_chain_evidence(
                 EvidenceMetric(
                     name="high_leverage_activities", value=len(high_leverage)
                 ),
+                *([m] if (m := _skipped_metric(skipped)) else []),
             ],
             raw_summary={"high_leverage_activities": high_leverage},
             note="Value chain mapped; high-leverage activities (V/C > 1.5x) identified.",
@@ -319,6 +504,22 @@ def fetch_target_costing_evidence(
 ) -> TechniqueEvidence:
     r = _reg("T03")
     try:
+        missing = _blank_names(
+            (
+                ("market_price", market_price),
+                ("desired_profit_margin", desired_profit_margin),
+                ("current_cost", current_cost),
+            )
+        )
+        if missing:
+            return _no_data_missing("T03", missing)
+        for name, value in (
+            ("market_price", market_price),
+            ("desired_profit_margin", desired_profit_margin),
+            ("current_cost", current_cost),
+        ):
+            if not _is_number(value):
+                return _no_data_invalid("T03", f"{name} must be numeric")
         allowable_cost = market_price * (1 - desired_profit_margin)
         cost_gap = current_cost - allowable_cost
         gap_pct = _safe_div(cost_gap, current_cost) * 100
@@ -353,21 +554,42 @@ def fetch_cost_driver_evidence(drivers: list[dict]) -> TechniqueEvidence:
     """drivers: list of {"name": str, "type": "structural"|"executional", "rate": float, "volume": float}."""
     r = _reg("T04")
     try:
-        structural = [d for d in drivers if d.get("type") == "structural"]
-        executional = [d for d in drivers if d.get("type") == "executional"]
-        total_driven_cost = sum(d.get("rate", 0) * d.get("volume", 0) for d in drivers)
+        missing = _blank_names((("cost_drivers", drivers),))
+        if missing:
+            return _no_data_missing("T04", missing)
+        if not isinstance(drivers, (list, tuple)):
+            return _no_data_invalid("T04", "cost_drivers must be a list of rows")
+
+        def _driver_row_rule(row: dict) -> str | None:
+            if row.get("type") not in ("structural", "executional"):
+                return "driver type must be structural or executional"
+            return None
+
+        # Owner-verified required row keys: type, rate, volume.
+        rows, skipped, reasons = _clean_rows(
+            drivers,
+            required=("type", "rate", "volume"),
+            numeric=("rate", "volume"),
+            row_rule=_driver_row_rule,
+        )
+        if not rows:
+            return _rows_no_data("T04", "cost_drivers", skipped, reasons)
+        structural = [d for d in rows if d["type"] == "structural"]
+        executional = [d for d in rows if d["type"] == "executional"]
+        total_driven_cost = sum(d["rate"] * d["volume"] for d in rows)
         return _base(
             "T04",
             status="ok",
             metrics=[
-                EvidenceMetric(name="total_cost_drivers", value=len(drivers)),
+                EvidenceMetric(name="total_cost_drivers", value=len(rows)),
                 EvidenceMetric(name="structural_drivers", value=len(structural)),
                 EvidenceMetric(name="executional_drivers", value=len(executional)),
                 EvidenceMetric(
                     name="total_driven_cost", value=round(total_driven_cost, 2)
                 ),
+                *([m] if (m := _skipped_metric(skipped)) else []),
             ],
-            raw_summary={"drivers": drivers},
+            raw_summary={"drivers": rows},
             note="Cost drivers classified as structural vs executional per Shank & Govindarajan.",
             endpoint=f"{r['mount']}/abc/calculate-rate",
         )
@@ -384,6 +606,14 @@ def fetch_scm_meta_evidence(evidence: list[TechniqueEvidence]) -> TechniqueEvide
     """
     r = _reg("T04")
     try:
+        if _is_blank(evidence):
+            return _no_data_missing("T04", ["evidence (collected technique records)"])
+        if not isinstance(evidence, (list, tuple)) or any(
+            not isinstance(e, TechniqueEvidence) for e in evidence
+        ):
+            return _no_data_invalid(
+                "T04", "evidence must be a list of collected technique records"
+            )
         erp = [e for e in evidence if e.layer == "erp"]
         inference = [e for e in evidence if e.layer == "inference"]
         erp_ok = sum(1 for e in erp if e.status == "ok")
@@ -400,6 +630,7 @@ def fetch_scm_meta_evidence(evidence: list[TechniqueEvidence]) -> TechniqueEvide
                 EvidenceMetric(name="erp_layer_no_data", value=erp_no_data),
                 EvidenceMetric(name="erp_layer_error", value=erp_error),
                 EvidenceMetric(name="inference_layer_techniques", value=len(inference)),
+                EvidenceMetric(name="meta_source_is_derived", value=True),
                 EvidenceMetric(
                     name="erp_evidence_coverage_pct", value=round(coverage, 2), unit="%"
                 ),
@@ -408,8 +639,13 @@ def fetch_scm_meta_evidence(evidence: list[TechniqueEvidence]) -> TechniqueEvide
                 "erp_status": {e.technique_id: e.status for e in erp},
                 "inference_ids": [e.technique_id for e in inference],
             },
-            note="Cross-technique SCM diagnosis aggregated over the frozen T01-T29 collection.",
-            endpoint=f"{r['mount']}/meta/diagnose",
+            note=(
+                "Cross-technique SCM diagnosis aggregated over the frozen "
+                "T01-T29 collection. Aggregation output alone is NOT sufficient "
+                "ERP evidence for T04; the technique also requires its "
+                "cost-driver adapter source (see collect_all_evidence)."
+            ),
+            endpoint=_endpoint_path_for(r, "cross_technique_meta_analysis"),
         )
     except Exception as exc:  # noqa: BLE001
         return _error("T04", exc)
@@ -424,14 +660,33 @@ def fetch_monte_carlo_evidence(
     iterations: int,
     mean_cost: float,
     std_dev: float,
-    confidence_level: float = 0.95,
+    confidence_level: float | None = None,
 ) -> TechniqueEvidence:
     """Monte Carlo leg of T05. LP and PERT are not yet adapted (partial)."""
     r = _reg("T05")
     try:
-        iterations = int(iterations)
+        missing = _blank_names(
+            (
+                ("iterations", iterations),
+                ("mean_cost", mean_cost),
+                ("std_dev", std_dev),
+            )
+        )
+        if missing:
+            return _no_data_missing("T05", missing)
+        defaulted: list[str] = []
+        if confidence_level is None:  # sentinel default; value unchanged (0.95)
+            confidence_level = 0.95
+            defaulted.append("confidence_level")
+        try:
+            iterations = int(iterations)
+        except (TypeError, ValueError):
+            return _no_data_invalid("T05", "iterations must be an integer")
         if iterations <= 0:
-            return _no_data("T05", ["mc_iterations > 0"])
+            return _no_data_invalid("T05", "iterations must be > 0")
+        for name, value in (("mean_cost", mean_cost), ("std_dev", std_dev)):
+            if not _is_number(value):
+                return _no_data_invalid("T05", f"{name} must be numeric")
 
         random.seed(42)
         samples = [random.gauss(mean_cost, std_dev) for _ in range(iterations)]
@@ -462,6 +717,15 @@ def fetch_monte_carlo_evidence(
                     value=False,
                     interpretation="Partial: LP and PERT are not yet adapted through the evidence bridge.",
                 ),
+                EvidenceMetric(
+                    name="confidence_level_used",
+                    value=confidence_level,
+                    interpretation=(
+                        "Existing code default when omitted (0.95); NOT an approved "
+                        "policy value - min_confidence remains open under deferred D4."
+                    ),
+                ),
+                *([m] if (m := _defaulted_metric(defaulted)) else []),
             ],
             note=f"Monte Carlo ({iterations:,} iterations); VaR and P95 cost exposure quantified. LP/PERT partial.",
             endpoint=f"{r['mount']}/monte-carlo/run",
@@ -481,6 +745,22 @@ def fetch_eva_evidence(
     """EVA leg of T06."""
     r = _reg("T06")
     try:
+        missing = _blank_names(
+            (
+                ("nopat", nopat),
+                ("invested_capital", invested_capital),
+                ("wacc", wacc),
+            )
+        )
+        if missing:
+            return _no_data_missing("T06", missing)
+        for name, value in (
+            ("nopat", nopat),
+            ("invested_capital", invested_capital),
+            ("wacc", wacc),
+        ):
+            if not _is_number(value):
+                return _no_data_invalid("T06", f"{name} must be numeric")
         capital_charge = invested_capital * wacc
         eva = nopat - capital_charge
         return _base(
@@ -511,20 +791,38 @@ def fetch_dcf_evidence(
     """DCF leg of T06."""
     r = _reg("T06")
     try:
-        if not free_cash_flows:
-            return _no_data("T06", ["dcf_cash_flows (non-empty)"])
+        missing = _blank_names(
+            (
+                ("free_cash_flows", free_cash_flows),
+                ("discount_rate", discount_rate),
+                ("terminal_growth", terminal_growth),
+            )
+        )
+        if missing:
+            return _no_data_missing("T06", missing)
+        if not isinstance(free_cash_flows, (list, tuple)):
+            return _no_data_invalid("T06", "free_cash_flows must be a list")
+        for name, value in (("discount_rate", discount_rate), ("terminal_growth", terminal_growth)):
+            if not _is_number(value):
+                return _no_data_invalid("T06", f"{name} must be numeric")
+        skipped = sum(1 for cf in free_cash_flows if not _is_number(cf))
+        flows = [cf for cf in free_cash_flows if _is_number(cf)]
+        if not flows:
+            return _no_data_invalid(
+                "T06", f"free_cash_flows: all rows dropped (rows_skipped={skipped})"
+            )
 
         pv_fcfs = [
-            cf / (1 + discount_rate) ** (i + 1) for i, cf in enumerate(free_cash_flows)
+            cf / (1 + discount_rate) ** (i + 1) for i, cf in enumerate(flows)
         ]
 
         spread = discount_rate - terminal_growth
         terminal_value = 0.0
         if spread > 0:
             terminal_value = (
-                (free_cash_flows[-1] * (1 + terminal_growth))
+                (flows[-1] * (1 + terminal_growth))
                 / spread
-                / (1 + discount_rate) ** len(free_cash_flows)
+                / (1 + discount_rate) ** len(flows)
             )
         intrinsic_value = sum(pv_fcfs) + terminal_value
 
@@ -540,6 +838,7 @@ def fetch_dcf_evidence(
                     value=spread > 0,
                     interpretation="False when discount rate <= terminal growth.",
                 ),
+                *([m] if (m := _skipped_metric(skipped)) else []),
             ],
             note="DCF intrinsic value including terminal value.",
             endpoint=f"{r['mount']}/dcf/valuation",
@@ -557,20 +856,42 @@ def fetch_vrio_evidence(resource_scores: dict[str, dict]) -> TechniqueEvidence:
     """resource_scores: {"resource": {"valuable": bool, "rare": bool, "inimitable": bool, "organised": bool}}."""
     r = _reg("T07")
     try:
+        missing = _blank_names((("resource_scores", resource_scores),))
+        if missing:
+            return _no_data_missing("T07", missing)
+        if not isinstance(resource_scores, dict):
+            return _no_data_invalid("T07", "resource_scores must be a mapping")
+        required_flags = ("valuable", "rare", "inimitable", "organised")
+        valid: dict[str, dict] = {}
+        skipped = 0
+        for name, scores in resource_scores.items():
+            if _is_blank(name) or not isinstance(scores, dict):
+                skipped += 1
+                continue
+            if any(flag not in scores or _is_blank(scores[flag]) for flag in required_flags):
+                skipped += 1
+                continue
+            valid[name] = scores
+        if not valid:
+            return _no_data_invalid(
+                "T07",
+                f"resource_scores: all entries dropped (rows_skipped={skipped})",
+            )
         sustained = [
             name
-            for name, s in resource_scores.items()
-            if all(s.get(k) for k in ("valuable", "rare", "inimitable", "organised"))
+            for name, s in valid.items()
+            if all(s[k] for k in required_flags)
         ]
         return _base(
             "T07",
             status="ok",
             metrics=[
-                EvidenceMetric(name="resources_evaluated", value=len(resource_scores)),
+                EvidenceMetric(name="resources_evaluated", value=len(valid)),
                 EvidenceMetric(
                     name="sustainable_advantage_count", value=len(sustained)
                 ),
                 EvidenceMetric(name="sustainable_advantage_resources", value=sustained),
+                *([m] if (m := _skipped_metric(skipped)) else []),
             ],
             note="VRIO: resources yielding sustained competitive advantage identified.",
             endpoint=f"{r['mount']}/vrio/analyze",
@@ -587,7 +908,7 @@ def fetch_vrio_evidence(resource_scores: dict[str, dict]) -> TechniqueEvidence:
 def fetch_continuous_audit_evidence(
     organization_name: str,
     areas: list[dict],
-    audit_scope: str = "FULL",
+    audit_scope: str | None = None,
 ) -> TechniqueEvidence:
     """areas: list of {"area_name", "compliance_score", "effectiveness_score", "findings", "recommendations"}.
 
@@ -595,22 +916,58 @@ def fetch_continuous_audit_evidence(
     """
     r = _reg("T08")
     try:
-        if not areas:
-            return _no_data("T08", ["audit_areas (non-empty)"])
+        missing = _blank_names(
+            (("organization_name", organization_name), ("areas", areas))
+        )
+        if missing:
+            return _no_data_missing("T08", missing)
+        if not isinstance(organization_name, str):
+            return _no_data_invalid("T08", "organization_name must be a string")
+        defaulted: list[str] = []
+        if audit_scope is None:  # sentinel default; value unchanged ("FULL")
+            audit_scope = "FULL"
+            defaulted.append("audit_scope")
+        if not isinstance(areas, (list, tuple)):
+            return _no_data_invalid("T08", "areas must be a list of rows")
+
+        def _area_row_rule(row: dict) -> str | None:
+            # Owner-verified rule: a missing score must NOT be silently
+            # replaced by the historical 5.0 default; the row is dropped.
+            for key in ("compliance_score", "effectiveness_score"):
+                if not _is_number(row[key]):
+                    return f"non-numeric row key: {key}"
+            return None
+
+        # Owner-verified required row keys; findings/recommendations may be
+        # legitimately EMPTY lists (an area with no findings is normal).
+        rows, skipped, reasons = _clean_rows(
+            areas,
+            required=(
+                "area_name",
+                "compliance_score",
+                "effectiveness_score",
+                "findings",
+                "recommendations",
+            ),
+            allow_empty=("findings", "recommendations"),
+            row_rule=_area_row_rule,
+        )
+        if not rows:
+            return _rows_no_data("T08", "areas", skipped, reasons)
 
         overall = []
         weak_areas: list[str] = []
         total_findings = 0
         total_recommendations = 0
 
-        for area in areas:
-            compliance = float(area.get("compliance_score", 5.0))
-            effectiveness = float(area.get("effectiveness_score", 5.0))
+        for area in rows:
+            compliance = float(area["compliance_score"])
+            effectiveness = float(area["effectiveness_score"])
             avg_score = (compliance + effectiveness) / 2
             if avg_score < 5:
-                weak_areas.append(str(area.get("area_name", "unnamed")))
-            total_findings += len(area.get("findings") or [])
-            total_recommendations += len(area.get("recommendations") or [])
+                weak_areas.append(str(area["area_name"]))
+            total_findings += len(area["findings"] or [])
+            total_recommendations += len(area["recommendations"] or [])
             overall.append(compliance)
 
         overall_compliance = _safe_div(sum(overall), len(overall))
@@ -619,7 +976,7 @@ def fetch_continuous_audit_evidence(
             "T08",
             status="ok",
             metrics=[
-                EvidenceMetric(name="audit_areas", value=len(areas)),
+                EvidenceMetric(name="audit_areas", value=len(rows)),
                 EvidenceMetric(
                     name="overall_compliance",
                     value=round(overall_compliance, 2),
@@ -642,6 +999,8 @@ def fetch_continuous_audit_evidence(
                     if overall_compliance >= 5
                     else "WEAK",
                 ),
+                *([m] if (m := _skipped_metric(skipped)) else []),
+                *([m] if (m := _defaulted_metric(defaulted)) else []),
             ],
             raw_summary={
                 "organization": organization_name,
@@ -664,18 +1023,45 @@ def run_data_quality_audit(
     accounts: list[dict],
     transactions: list[dict],
     journal_entries: list[dict],
-    audit_period: str = "current",
+    audit_period: str | None = None,
     quality_threshold: float = 75.0,
 ) -> DataQualityReport:
     """Three-check accounting information quality audit.
 
-    accounts: list of {"id", "code", "name", "coa_mapped"}
-    transactions: list of {"invoice_no", "vendor_id", "amount", "date"}
-    journal_entries: list of {"id", "amount", "date"}
+    Missing/blank containers are rejected upstream by
+    ``fetch_data_quality_evidence``; an empty ledger is never scored as a
+    perfect one. Row keys the code actually reads (owner-verified):
+    accounts -> ``coa_mapped`` (plus ``code`` when the account is unmapped);
+    transactions -> ``invoice_no``, ``vendor_id``, ``amount``;
+    journal_entries -> ``amount`` (plus ``id`` for outlier rows). Rows lacking
+    a required key are dropped whole and counted in ``rows_skipped``.
     """
+    defaulted: list[str] = []
+    if audit_period is None:  # sentinel default; value unchanged ("current")
+        audit_period = "current"
+        defaulted.append("audit_period")
+
+    def _account_rule(row: dict) -> str | None:
+        # code is required only for unmapped accounts (unmapped_codes listing).
+        if not row["coa_mapped"] and _is_blank(row.get("code")):
+            return "unmapped account without code"
+        return None
+
+    acc_rows, acc_skipped, _ = _clean_rows(
+        accounts, required=("coa_mapped",), row_rule=_account_rule
+    )
+    tx_rows, tx_skipped, _ = _clean_rows(
+        transactions,
+        required=("invoice_no", "vendor_id", "amount"),
+        numeric=("amount",),
+    )
+    je_rows, je_skipped, _ = _clean_rows(
+        journal_entries, required=("amount",), numeric=("amount",)
+    )
+
     # Check 1 - GL completeness (unmapped accounts)
-    total_accounts = len(accounts)
-    unmapped = [a for a in accounts if not a.get("coa_mapped", True)]
+    total_accounts = len(acc_rows)
+    unmapped = [a for a in acc_rows if not a["coa_mapped"]]
     completeness_pct = (
         round(_safe_div(total_accounts - len(unmapped), total_accounts) * 100, 2)
         if total_accounts
@@ -684,25 +1070,27 @@ def run_data_quality_audit(
 
     # Check 2 - Duplicate transactions
     seen: dict[tuple, list] = {}
-    for tx in transactions:
-        key = (tx.get("invoice_no", ""), tx.get("vendor_id", ""), tx.get("amount", 0))
+    for tx in tx_rows:
+        key = (tx["invoice_no"], tx["vendor_id"], tx["amount"])
         seen.setdefault(key, []).append(tx)
     duplicates = {str(k): v for k, v in seen.items() if len(v) > 1}
     duplicate_count = sum(len(v) - 1 for v in duplicates.values())
-    duplicate_rate = round(_safe_div(duplicate_count, len(transactions)) * 100, 2)
+    duplicate_rate = round(_safe_div(duplicate_count, len(tx_rows)) * 100, 2)
 
     # Check 3 - Variance outliers (> 3 sigma from mean)
     outliers: list[dict] = []
-    if len(journal_entries) >= 4:
-        amounts = [je["amount"] for je in journal_entries]
+    if len(je_rows) >= 4:
+        amounts = [je["amount"] for je in je_rows]
         mean = statistics.mean(amounts)
         stdev = statistics.stdev(amounts)
         outliers = [
             je
-            for je in journal_entries
+            for je in je_rows
             if stdev > 0 and abs(je["amount"] - mean) > 3 * stdev
         ]
-    outlier_rate = round(_safe_div(len(outliers), len(journal_entries)) * 100, 2)
+    outlier_rate = round(_safe_div(len(outliers), len(je_rows)) * 100, 2)
+    # id is required only for outlier rows (outlier_ids listing).
+    outlier_ids_missing = sum(1 for je in outliers if _is_blank(je.get("id")))
 
     completeness_score = completeness_pct * 0.40
     duplicate_score = max(0.0, 100.0 - duplicate_rate) * 0.35
@@ -718,19 +1106,26 @@ def run_data_quality_audit(
             "unmapped_codes": [a.get("code") for a in unmapped],
         },
         duplicate_transactions={
-            "total_transactions": len(transactions),
+            "total_transactions": len(tx_rows),
             "duplicate_count": duplicate_count,
             "duplicate_rate_pct": duplicate_rate,
             "duplicate_groups": len(duplicates),
         },
         variance_outliers={
-            "total_journal_entries": len(journal_entries),
+            "total_journal_entries": len(je_rows),
             "outlier_count": len(outliers),
             "outlier_rate_pct": outlier_rate,
             "outlier_ids": [je.get("id") for je in outliers],
         },
         overall_quality_score=overall,
         pass_threshold=overall >= quality_threshold,
+        rows_skipped={
+            "accounts": acc_skipped,
+            "transactions": tx_skipped,
+            "journal_entries": je_skipped + outlier_ids_missing,
+        },
+        inputs_defaulted=defaulted,
+        quality_threshold_used=quality_threshold,
     )
 
 
@@ -738,14 +1133,46 @@ def fetch_data_quality_evidence(
     accounts: list[dict],
     transactions: list[dict],
     journal_entries: list[dict],
-    audit_period: str = "current",
+    audit_period: str | None = None,
     quality_threshold: float = 75.0,
 ) -> TechniqueEvidence:
     r = _reg("T12")
     try:
+        missing = _blank_names(
+            (
+                ("accounts", accounts),
+                ("transactions", transactions),
+                ("journal_entries", journal_entries),
+            )
+        )
+        if missing:
+            return _no_data_missing("T12", missing)
+        for name, value in (
+            ("accounts", accounts),
+            ("transactions", transactions),
+            ("journal_entries", journal_entries),
+        ):
+            if not isinstance(value, (list, tuple)):
+                return _no_data_invalid("T12", f"{name} must be a list of rows")
         report = run_data_quality_audit(
             accounts, transactions, journal_entries, audit_period, quality_threshold
         )
+        emptied = [
+            name
+            for name, total in (
+                ("accounts", report.gl_completeness["total_accounts"]),
+                ("transactions", report.duplicate_transactions["total_transactions"]),
+                ("journal_entries", report.variance_outliers["total_journal_entries"]),
+            )
+            if total == 0
+        ]
+        if emptied:
+            return _no_data_invalid(
+                "T12",
+                ", ".join(emptied)
+                + f": all rows dropped (rows_skipped={report.rows_skipped})",
+            )
+        skipped_total = sum(report.rows_skipped.values())
         return _base(
             "T12",
             status="ok",
@@ -769,6 +1196,25 @@ def fetch_data_quality_evidence(
                 EvidenceMetric(
                     name="outlier_count",
                     value=report.variance_outliers["outlier_count"],
+                ),
+                EvidenceMetric(
+                    name="quality_threshold_used",
+                    value=report.quality_threshold_used,
+                    interpretation=(
+                        "Unchanged internal default (75.0). Parity note: the Odoo "
+                        "glue's completeness_floor_pct=75.0 is a prototype value "
+                        "(docs/mapping/policy_seed.csv), not an approved policy."
+                    ),
+                ),
+                *(
+                    [EvidenceMetric(name="rows_skipped", value=skipped_total)]
+                    if skipped_total
+                    else []
+                ),
+                *(
+                    [EvidenceMetric(name="inputs_defaulted", value=report.inputs_defaulted)]
+                    if report.inputs_defaulted
+                    else []
                 ),
             ],
             raw_summary=report.model_dump(mode="json"),
@@ -801,12 +1247,33 @@ def fetch_bsc_evidence(
             "internal_process": internal_process,
             "learning_growth": learning_growth,
         }
+        missing = _blank_names(tuple(perspectives.items()))
+        if missing:
+            return _no_data_missing("T13", missing)
+        for name, value in perspectives.items():
+            if not isinstance(value, dict):
+                return _no_data_invalid("T13", f"{name} must be a mapping of KPI scores")
         perspective_scores: dict[str, float] = {}
+        skipped_total = 0
         for name, kpis in perspectives.items():
-            if kpis:
+            valid_entries: dict[str, float] = {}
+            for kpi, score in kpis.items():
+                if _is_blank(kpi) or not _is_number(score):
+                    skipped_total += 1
+                    continue
+                valid_entries[kpi] = score
+            if valid_entries:
                 perspective_scores[name] = round(
-                    _safe_div(sum(min(v, 100) for v in kpis.values()), len(kpis)), 2
+                    _safe_div(
+                        sum(min(v, 100) for v in valid_entries.values()),
+                        len(valid_entries),
+                    ),
+                    2,
                 )
+        if not perspective_scores:
+            return _no_data_invalid(
+                "T13", f"all KPI entries dropped (rows_skipped={skipped_total})"
+            )
         overall = round(
             _safe_div(sum(perspective_scores.values()), len(perspective_scores)), 2
         )
@@ -820,6 +1287,7 @@ def fetch_bsc_evidence(
                     EvidenceMetric(name=f"{p}_score", value=s, unit="/100")
                     for p, s in perspective_scores.items()
                 ],
+                *([m] if (m := _skipped_metric(skipped_total)) else []),
             ],
             raw_summary={"perspective_scores": perspective_scores},
             note="Four-perspective BSC computed; overall score derived from normalised KPIs.",
@@ -836,30 +1304,58 @@ def fetch_bsc_evidence(
 
 def fetch_environmental_evidence(
     period: str,
-    waste_disposal_cost: float = 0.0,
-    emission_treatment_cost: float = 0.0,
-    compliance_cost: float = 0.0,
-    remediation_cost: float = 0.0,
-    prevention_cost: float = 0.0,
-    carbon_tonnes: float = 0.0,
-    carbon_price_per_tonne: float = 0.0,
-    revenue: float = 0.0,
-    waste_tonnes: float = 0.0,
+    waste_disposal_cost: float | None = None,
+    emission_treatment_cost: float | None = None,
+    compliance_cost: float | None = None,
+    remediation_cost: float | None = None,
+    prevention_cost: float | None = None,
+    carbon_tonnes: float | None = None,
+    carbon_price_per_tonne: float | None = None,
+    revenue: float | None = None,
+    waste_tonnes: float | None = None,
 ) -> TechniqueEvidence:
-    """Mirrors POST /api/v1/cost-management/environmental/analyze."""
+    """Mirrors POST /api/v1/cost-management/environmental/analyze.
+
+    Optional inputs use None sentinels so that omission (defaulting to 0.0)
+    can be reported through ``inputs_defaulted``; an explicitly provided 0
+    remains a value and is never reported as defaulted.
+    """
     r = _reg("T20")
     try:
-        carbon_cost = carbon_tonnes * carbon_price_per_tonne
+        missing = _blank_names((("period", period),))
+        if missing:
+            return _no_data_missing("T20", missing)
+        if not isinstance(period, str):
+            return _no_data_invalid("T20", "period must be a string")
+        optional = {
+            "waste_disposal_cost": waste_disposal_cost,
+            "emission_treatment_cost": emission_treatment_cost,
+            "compliance_cost": compliance_cost,
+            "remediation_cost": remediation_cost,
+            "prevention_cost": prevention_cost,
+            "carbon_tonnes": carbon_tonnes,
+            "carbon_price_per_tonne": carbon_price_per_tonne,
+            "revenue": revenue,
+            "waste_tonnes": waste_tonnes,
+        }
+        defaulted = [name for name, value in optional.items() if value is None]
+        resolved = {
+            name: (0.0 if value is None else value) for name, value in optional.items()
+        }
+        for name, value in resolved.items():
+            if not _is_number(value):
+                return _no_data_invalid("T20", f"{name} must be numeric")
+        carbon_cost = resolved["carbon_tonnes"] * resolved["carbon_price_per_tonne"]
         total_direct = (
-            waste_disposal_cost
-            + emission_treatment_cost
-            + compliance_cost
-            + remediation_cost
+            resolved["waste_disposal_cost"]
+            + resolved["emission_treatment_cost"]
+            + resolved["compliance_cost"]
+            + resolved["remediation_cost"]
         )
         total_environmental = total_direct + carbon_cost
-        env_ratio = _safe_div(total_environmental, revenue) * 100
-        waste_intensity = _safe_div(waste_tonnes, revenue) * 1_000_000
-        carbon_intensity = _safe_div(carbon_tonnes, revenue) * 1_000_000
+        env_ratio = _safe_div(total_environmental, resolved["revenue"]) * 100
+        waste_intensity = _safe_div(resolved["waste_tonnes"], resolved["revenue"]) * 1_000_000
+        carbon_intensity = _safe_div(resolved["carbon_tonnes"], resolved["revenue"]) * 1_000_000
         risk_band = (
             "LOW_RISK"
             if env_ratio < 2
@@ -876,7 +1372,7 @@ def fetch_environmental_evidence(
                     name="total_environmental_cost", value=round(total_environmental, 4)
                 ),
                 EvidenceMetric(name="carbon_cost", value=round(carbon_cost, 4)),
-                EvidenceMetric(name="prevention_cost", value=round(prevention_cost, 4)),
+                EvidenceMetric(name="prevention_cost", value=round(resolved["prevention_cost"], 4)),
                 EvidenceMetric(
                     name="environmental_cost_to_revenue_pct",
                     value=round(env_ratio, 2),
@@ -887,12 +1383,13 @@ def fetch_environmental_evidence(
                 ),
                 EvidenceMetric(name="waste_intensity", value=round(waste_intensity, 4)),
                 EvidenceMetric(name="risk_band", value=risk_band),
+                *([m] if (m := _defaulted_metric(defaulted)) else []),
             ],
             raw_summary={
                 "period": period,
-                "carbon_tonnes": carbon_tonnes,
-                "carbon_price_per_tonne": carbon_price_per_tonne,
-                "revenue": revenue,
+                "carbon_tonnes": resolved["carbon_tonnes"],
+                "carbon_price_per_tonne": resolved["carbon_price_per_tonne"],
+                "revenue": resolved["revenue"],
             },
             note="Environmental costs aggregated and expressed as a share of revenue; risk band assigned.",
             endpoint=f"{r['mount']}/environmental/analyze",
@@ -1410,6 +1907,7 @@ def _to_source(ev: TechniqueEvidence, adapter: str) -> EvidenceSource:
         status=ev.status,
         metrics=ev.metrics,
         detail=ev.error_detail,
+        endpoint=ev.endpoint_called,
     )
 
 
@@ -1484,6 +1982,7 @@ def collect_all_evidence(inputs: dict) -> list[TechniqueEvidence]:
                         adapter=fn.__name__,
                         status="no_data",
                         detail=f"missing required inputs: {', '.join(sorted(missing))}",
+                        endpoint=_endpoint_for(r),
                     )
                 )
                 continue
@@ -1508,10 +2007,33 @@ def collect_all_evidence(inputs: dict) -> list[TechniqueEvidence]:
     meta = fetch_scm_meta_evidence(results)
     for idx, rec in enumerate(results):
         if rec.technique_id == "T04":
-            results[idx] = _compose(
+            merged = _compose(
                 "T04",
                 [*rec.evidence_sources, _to_source(meta, "fetch_scm_meta_evidence")],
             )
+            # Sufficiency rule: the meta-analysis only aggregates the other
+            # techniques' evidence, so its output alone is not ERP evidence for
+            # T04. T04 may report ok only when its cost-driver adapter also ran
+            # on real inputs; otherwise the record degrades to no_data.
+            driver_ok = any(
+                s.adapter == "fetch_cost_driver_evidence" and s.status == "ok"
+                for s in merged.evidence_sources
+            )
+            # G13/G10 transparency at the T04 record level: the meta source is
+            # always flagged as derived, and meta_only_insufficient is True only
+            # when the cost-driver source did not run on real inputs.
+            merged.metrics.append(
+                EvidenceMetric(name="meta_only_insufficient", value=not driver_ok)
+            )
+            if not driver_ok:
+                merged.status = "no_data"
+                merged.error_detail = None
+                merged.thesis_note = (
+                    (merged.thesis_note + " " if merged.thesis_note else "")
+                    + "Meta-analysis alone is insufficient ERP evidence: the "
+                    "cost-driver source did not run on real inputs."
+                )
+            results[idx] = merged
             break
 
     return results
