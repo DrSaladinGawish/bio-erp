@@ -40,10 +40,19 @@ from datetime import date
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+VENDORED_FROZEN = (
+    PROJECT_ROOT
+    / "app"
+    / "organs"
+    / "scm_diagnosis_organ"
+    / "frozen"
+    / "technique_list_T01_T29_frozen_v1.0.json"
+)
+
 DEFAULT_FROZEN = Path(
     os.environ.get(
         "SCM_FROZEN_TECHNIQUE_LIST",
-        r"D:\WORD ASSIGENMENTS\SCM_AI_Research\technique_list_T01_T29_frozen_v1.0.json",
+        str(VENDORED_FROZEN),
     )
 )
 DEFAULT_OUT = (
@@ -90,6 +99,17 @@ INFERENCE_IDS = frozenset(
 # ---------------------------------------------------------------------------
 # Keys are frozen IDs. Values describe how BIO-ERP evidences that technique.
 # A technique may have more than one adapter (T04, T06).
+#
+# Endpoint-level routing override: a technique record carries one ``organ`` and
+# one ``mount`` (schema 2.1, unchanged). When a single technique is evidenced by
+# endpoints that live under a DIFFERENT organ/mount than the technique-level
+# default (T04's cross-technique meta-analysis lives in scm_diagnosis_organ,
+# not cost_management_organ), the endpoint dict may carry optional
+# ``organ`` / ``mount`` keys. These are additive, backward-compatible fields:
+# consumers that ignore them keep the technique-level behaviour, and the
+# schema version is NOT bumped. If a fix ever needs a 2.2 bump or splitting a
+# technique into two registry entries, that is a stop-and-ask event.
+
 ERP_IMPLEMENTATIONS: dict[str, dict] = {
     "T01": {
         "organ": "cost_management_organ",
@@ -150,6 +170,11 @@ ERP_IMPLEMENTATIONS: dict[str, dict] = {
                 "method": "POST",
                 "path": "/meta/diagnose",
                 "role": "cross_technique_meta_analysis",
+                # Endpoint-level override: this endpoint is hosted by
+                # scm_diagnosis_organ, not the technique-level cost_management
+                # organ. Optional keys, schema stays 2.1.
+                "organ": "scm_diagnosis_organ",
+                "mount": "/api/v1/scm-diagnosis",
             },
         ],
         "evidence_fn": ["fetch_cost_driver_evidence", "fetch_scm_meta_evidence"],
@@ -537,7 +562,7 @@ def build_registry(frozen_path: Path, frozen_raw: bytes) -> dict:
     techniques = frozen["techniques"]
 
     digest = sha256_bytes(frozen_raw)
-    provenance = f"{frozen_path}#sha256={digest}"
+    provenance = f"{frozen_path.name}#sha256={digest}"
 
     generated: list[dict] = []
     for t in techniques:
@@ -593,7 +618,7 @@ def build_registry(frozen_path: Path, frozen_raw: bytes) -> dict:
             "generator": "scripts/generate_technique_registry.py",
             "generated_at": date.today().isoformat(),
             "authority": "frozen thesis technique list — do not hand edit",
-            "source_file": str(frozen_path),
+            "source_file": frozen_path.name,
             "source_sha256": digest,
             "source_status": frozen.get("_status"),
             "source_instruction": frozen.get("_instruction"),
@@ -640,6 +665,19 @@ def main() -> int:
     if not args.frozen.exists():
         print(f"ERROR: frozen technique list not found: {args.frozen}", file=sys.stderr)
         return 2
+
+    if not VENDORED_FROZEN.exists():
+        print(f"ERROR: vendored frozen list not found: {VENDORED_FROZEN}", file=sys.stderr)
+        return 5
+    vendored_digest = sha256_bytes(VENDORED_FROZEN.read_bytes())
+    if vendored_digest != EXPECTED_FROZEN_SHA256:
+        print(
+            "ERROR: vendored frozen list digest does not match EXPECTED_FROZEN_SHA256.\n"
+            f"  expected {EXPECTED_FROZEN_SHA256}\n"
+            f"  vendored {vendored_digest}",
+            file=sys.stderr,
+        )
+        return 5
 
     frozen_raw = args.frozen.read_bytes()
     digest = sha256_bytes(frozen_raw)

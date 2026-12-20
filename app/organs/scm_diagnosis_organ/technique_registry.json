@@ -2,9 +2,9 @@
   "_meta": {
     "schema_version": "2.1",
     "generator": "scripts/generate_technique_registry.py",
-    "generated_at": "2026-11-06",
+    "generated_at": "2026-12-19",
     "authority": "frozen thesis technique list — do not hand edit",
-    "source_file": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json",
+    "source_file": "technique_list_T01_T29_frozen_v1.0.json",
     "source_sha256": "a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14",
     "source_status": "FROZEN — v1.0 — 2026-07-26 — approved by user, 0 overrides",
     "source_instruction": "FROZEN. Do not edit without a version bump and changelog entry.",
@@ -91,7 +91,7 @@
       "name_ar": "التكاليف على أساس النشاط",
       "frozen_note": null,
       "notes": "Driver-rate engine plus overhead allocation over the cost_management services layer.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T02",
@@ -118,7 +118,7 @@
       "name_ar": "تحليل سلسلة القيمة",
       "frozen_note": "JUDGMENT CALL: recategorized from 'Strategic' -> 'Cost' (value chain analysis targets cost/value optimization, not in the 5 canonical dims as 'Strategic').",
       "notes": "Primary and support activities mapped to cost and value-added, per the organ's value-chain engine.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T03",
@@ -156,7 +156,7 @@
       "name_ar": "التكاليف المستهدفة",
       "frozen_note": null,
       "notes": "Market-driven allowable cost with cost-gap detection feeding value engineering.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T04",
@@ -174,7 +174,9 @@
         {
           "method": "POST",
           "path": "/meta/diagnose",
-          "role": "cross_technique_meta_analysis"
+          "role": "cross_technique_meta_analysis",
+          "organ": "scm_diagnosis_organ",
+          "mount": "/api/v1/scm-diagnosis"
         }
       ],
       "evidence_fn": [
@@ -191,7 +193,7 @@
       "name_ar": "إدارة التكاليف الاستراتيجية",
       "frozen_note": "JUDGMENT CALL: 'Strategic' -> 'Cost' (its stated goal is cost management).",
       "notes": "Two sources. Per-technique cost-driver classification (structural vs executional) plus the cross-technique meta-analysis aggregator hosted by scm_diagnosis_organ.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T05",
@@ -220,7 +222,7 @@
       "name_ar": "بحوث العمليات: البرمجة الخطية/بيرت/مونت كارلو",
       "frozen_note": "JUDGMENT CALL: 'Operational' -> 'Cost' (OR techniques here are resource/cost optimization methods).",
       "notes": "Monte Carlo is adapted. LP and PERT are not yet adapted through the evidence bridge and are marked partial; the frozen technique bundles three OR methods in one ID.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T06",
@@ -263,7 +265,7 @@
       "name_ar": "إدارة الأداء المالي عبر ERP",
       "frozen_note": "JUDGMENT CALL: 'Financial' -> 'Profitability'. Absorbed orphan R57 (ERP+Advanced Analytics+Financial Decision Quality) as secondary evidence -- same construct, different angle.",
       "notes": "Two adapters, one ID: EVA (value-based performance) and DCF (intrinsic value) together evidence ERP-enabled financial performance.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T07",
@@ -293,7 +295,7 @@
       "name_ar": "الميزة التنافسية المستدامة عبر ERP",
       "frozen_note": "JUDGMENT CALL: 'Strategic' -> 'Profitability' (competitive advantage is measured via profitability outcomes). Absorbed orphan R23 (ERP+Organizational Value) as secondary evidence.",
       "notes": "VRIO evaluation identifies resources that yield sustained competitive advantage.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T08",
@@ -320,7 +322,7 @@
       "name_ar": "التدقيق المستمر",
       "frozen_note": null,
       "notes": "Continuous auditing evidenced through the strategy-monitoring audit engine: per-area compliance and effectiveness with findings and recommendations.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T09",
@@ -339,7 +341,7 @@
       "secondary_refs": [],
       "name_ar": "استراتيجيات إدارة التكاليف بالذكاء الاصطناعي",
       "frozen_note": null,
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T10",
@@ -358,7 +360,7 @@
       "secondary_refs": [],
       "name_ar": "الموازنة والتدقيق الحكومي بالذكاء الاصطناعي",
       "frozen_note": null,
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T11",
@@ -378,7 +380,7 @@
       "secondary_refs": [],
       "name_ar": "تصميم نظم المعلومات المحاسبية",
       "frozen_note": null,
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T12",
@@ -405,7 +407,7 @@
       "name_ar": "جودة المعلومات المحاسبية عبر ERP",
       "frozen_note": null,
       "notes": "Prerequisite quality gate. Three checks: GL completeness, duplicate transactions, variance outliers. Downstream SCM conclusions are only reliable when this passes.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T13",
@@ -442,7 +444,7 @@
       "name_ar": "بطاقة الأداء المتوازن",
       "frozen_note": null,
       "notes": "Four-perspective scorecard with weighted perspective and KPI scoring.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T14",
@@ -462,7 +464,7 @@
       "secondary_refs": [],
       "name_ar": "التحول الرقمي والاقتصاد الرقمي",
       "frozen_note": "MERGED: previous T14 (Digital Transformation) + T15 (Digital Economy Integration) -- same construct at firm level, only 1 ref each. JUDGMENT CALL on category: 'Strategic' -> 'Continuity' (digital transformation literature here is framed around resilience/continuity, not direct profitability).",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T15",
@@ -483,7 +485,7 @@
       ],
       "name_ar": "دمج الذكاء الاصطناعي مع ERP",
       "frozen_note": "Renumbered from T20. JUDGMENT CALL: 'Strategic' -> 'Continuity'. Absorbed orphan R56 (AI in ERP + Enterprise Architecture) as secondary evidence -- same topic, different framing. Kept separate from T14 because this is system-level integration, not firm-level strategy.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T16",
@@ -502,7 +504,7 @@
       "secondary_refs": [],
       "name_ar": "التحسين وإدارة المستودعات الرقمية",
       "frozen_note": "Renumbered from T21. JUDGMENT CALL: 'Operational' -> 'Cost'.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T17",
@@ -521,7 +523,7 @@
       "secondary_refs": [],
       "name_ar": "تقييم القدرات الرقمية وثقافة البيانات",
       "frozen_note": "Renumbered from T22.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T18",
@@ -540,7 +542,7 @@
       "secondary_refs": [],
       "name_ar": "التحول الأخضر",
       "frozen_note": "Renumbered from T16. Kept distinct from T20/T21/T22 below -- this is general firm-level green strategy, not disclosure, innovation, or governance specifically.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T19",
@@ -560,7 +562,7 @@
       "secondary_refs": [],
       "name_ar": "محاسبة الاستدامة",
       "frozen_note": "Renumbered from T17.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T20",
@@ -587,7 +589,7 @@
       "name_ar": "المحاسبة البيئية",
       "frozen_note": "Renumbered from T18.",
       "notes": "Environmental costing: waste, emission treatment, compliance, remediation, prevention, and carbon cost, expressed as a share of revenue.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T21",
@@ -606,7 +608,7 @@
       "secondary_refs": [],
       "name_ar": "الإفصاح عن الاستدامة",
       "frozen_note": "Renumbered from T19. JUDGMENT CALL: 'Sustainability' -> 'Governance' (disclosure/reporting is an accountability mechanism, distinct from the sustainability activity itself -- resolves overlap with T18/T22/T25).",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T22",
@@ -625,7 +627,7 @@
       "secondary_refs": [],
       "name_ar": "تنفيذ أهداف التنمية المستدامة بالذكاء الاصطناعي",
       "frozen_note": "Renumbered from T23. JUDGMENT CALL: 'Sustainability' -> 'Governance' (SDG implementation here is policy/compliance-driven, distinguishing it from T18's general strategy and T24's innovation focus).",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T23",
@@ -646,7 +648,7 @@
       ],
       "name_ar": "الابتكار البيئي والتقنيات الخضراء",
       "frozen_note": "Renumbered from T24. Absorbed orphan R15 (AI+Energy Transition) as secondary evidence -- both are innovation/technology-driven, distinct from T18's general strategy.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T24",
@@ -665,7 +667,7 @@
       "secondary_refs": [],
       "name_ar": "الحوكمة البيئية للشركات بالذكاء الاصطناعي",
       "frozen_note": "Renumbered from T25. Kept in Governance (was already there) -- oversight/accountability mechanism, distinct from T18/T23.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T25",
@@ -687,7 +689,7 @@
       ],
       "name_ar": "محاسبة الكربون والحياد الكربوني",
       "frozen_note": "Renumbered from T26. Absorbed orphan R11 (SCM+Negative Emissions) as secondary evidence -- same carbon-accounting construct.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T26",
@@ -710,7 +712,7 @@
       ],
       "name_ar": "مرونة ورشاقة سلسلة التوريد بالذكاء الاصطناعي",
       "frozen_note": "Renumbered from T27. Absorbed orphan R10 (AI+SCM Systematic Review) as secondary/background evidence.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T27",
@@ -729,7 +731,7 @@
       "secondary_refs": [],
       "name_ar": "إطار اتخاذ القرار الذكي لسلسلة التوريد الرقمية المستدامة",
       "frozen_note": "Renumbered from T28.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T28",
@@ -754,7 +756,7 @@
       "secondary_refs": [],
       "name_ar": "تقييم الأداء المتكامل للذكاء الاصطناعي والحوكمة البيئية والاجتماعية",
       "frozen_note": "Renumbered from T29.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "T29",
@@ -774,7 +776,7 @@
       "secondary_refs": [],
       "name_ar": "التحليلات التنبؤية والذكاء الاصطناعي القابل للتفسير للمخاطر والحوكمة",
       "frozen_note": "Renumbered from T30.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     }
   ],
   "techniques_not_in_thesis": [
@@ -794,7 +796,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT02",
@@ -812,7 +814,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT03",
@@ -830,7 +832,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT04",
@@ -848,7 +850,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT05",
@@ -866,7 +868,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT06",
@@ -884,7 +886,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT07",
@@ -902,7 +904,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT08",
@@ -920,7 +922,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT09",
@@ -938,7 +940,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT10",
@@ -956,7 +958,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     },
     {
       "id": "NT11",
@@ -974,7 +976,7 @@
       "status": "implemented",
       "layer": "erp",
       "note": "Implemented alongside the organ but NOT part of the frozen T01-T29 taxonomy. Excluded from collect_all_evidence(). Retained for the thesis appendix.",
-      "generated_from": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+      "generated_from": "technique_list_T01_T29_frozen_v1.0.json#sha256=a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
     }
   ]
 }
