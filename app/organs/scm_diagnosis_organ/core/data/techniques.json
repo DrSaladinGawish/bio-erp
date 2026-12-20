@@ -1,0 +1,364 @@
+{
+  "techniques": [
+    {
+      "code": "T01",
+      "name_en": "Activity-Based Costing (ABC)",
+      "category": "Cost",
+      "primary_refs": [
+        17,
+        22
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "التكاليف على أساس النشاط"
+    },
+    {
+      "code": "T02",
+      "name_en": "Value Chain Analysis",
+      "category": "Cost",
+      "primary_refs": [
+        18
+      ],
+      "secondary_refs": [],
+      "note": "JUDGMENT CALL: recategorized from 'Strategic' -> 'Cost' (value chain analysis targets cost/value optimization, not in the 5 canonical dims as 'Strategic').",
+      "name_ar": "تحليل سلسلة القيمة"
+    },
+    {
+      "code": "T03",
+      "name_en": "Target Costing",
+      "category": "Cost",
+      "primary_refs": [
+        19,
+        22
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "التكاليف المستهدفة"
+    },
+    {
+      "code": "T04",
+      "name_en": "Strategic Cost Management (general)",
+      "category": "Cost",
+      "primary_refs": [
+        22,
+        54,
+        55
+      ],
+      "secondary_refs": [],
+      "note": "JUDGMENT CALL: 'Strategic' -> 'Cost' (its stated goal is cost management).",
+      "name_ar": "إدارة التكاليف الاستراتيجية"
+    },
+    {
+      "code": "T05",
+      "name_en": "Operations Research: LP / PERT / Monte Carlo",
+      "category": "Cost",
+      "primary_refs": [
+        20,
+        21,
+        58
+      ],
+      "secondary_refs": [],
+      "note": "JUDGMENT CALL: 'Operational' -> 'Cost' (OR techniques here are resource/cost optimization methods).",
+      "name_ar": "بحوث العمليات: البرمجة الخطية/بيرت/مونت كارلو"
+    },
+    {
+      "code": "T06",
+      "name_en": "ERP-Enabled Financial Performance",
+      "category": "Profitability",
+      "primary_refs": [
+        24,
+        27,
+        32,
+        35
+      ],
+      "secondary_refs": [
+        57
+      ],
+      "note": "JUDGMENT CALL: 'Financial' -> 'Profitability'. Absorbed orphan R57 (ERP+Advanced Analytics+Financial Decision Quality) as secondary evidence -- same construct, different angle.",
+      "name_ar": "إدارة الأداء المالي عبر ERP"
+    },
+    {
+      "code": "T07",
+      "name_en": "ERP + Sustainable Competitive Advantage",
+      "category": "Profitability",
+      "primary_refs": [
+        26,
+        28
+      ],
+      "secondary_refs": [
+        23
+      ],
+      "note": "JUDGMENT CALL: 'Strategic' -> 'Profitability' (competitive advantage is measured via profitability outcomes). Absorbed orphan R23 (ERP+Organizational Value) as secondary evidence.",
+      "name_ar": "الميزة التنافسية المستدامة عبر ERP"
+    },
+    {
+      "code": "T08",
+      "name_en": "Continuous Auditing (ERP-based)",
+      "category": "Governance",
+      "primary_refs": [
+        25
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "التدقيق المستمر"
+    },
+    {
+      "code": "T09",
+      "name_en": "AI-Driven Cost Management Strategies",
+      "category": "Cost",
+      "primary_refs": [
+        29
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "استراتيجيات إدارة التكاليف بالذكاء الاصطناعي"
+    },
+    {
+      "code": "T10",
+      "name_en": "AI + Government Budgeting & Auditing",
+      "category": "Governance",
+      "primary_refs": [
+        30
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "الموازنة والتدقيق الحكومي بالذكاء الاصطناعي"
+    },
+    {
+      "code": "T11",
+      "name_en": "Accounting Information Systems (AIS) Design",
+      "category": "Governance",
+      "primary_refs": [
+        33,
+        34
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "تصميم نظم المعلومات المحاسبية"
+    },
+    {
+      "code": "T12",
+      "name_en": "ERP + Accounting Information Quality",
+      "category": "Governance",
+      "primary_refs": [
+        36
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "جودة المعلومات المحاسبية عبر ERP"
+    },
+    {
+      "code": "T13",
+      "name_en": "Balanced Scorecard (BSC) Performance Management",
+      "category": "Governance",
+      "primary_refs": [
+        37
+      ],
+      "secondary_refs": [],
+      "note": null,
+      "name_ar": "بطاقة الأداء المتوازن"
+    },
+    {
+      "code": "T14",
+      "name_en": "Digital Transformation & Digital Economy Integration",
+      "category": "Continuity",
+      "primary_refs": [
+        38,
+        39
+      ],
+      "secondary_refs": [],
+      "note": "MERGED: previous T14 (Digital Transformation) + T15 (Digital Economy Integration) -- same construct at firm level, only 1 ref each. JUDGMENT CALL on category: 'Strategic' -> 'Continuity' (digital transformation literature here is framed around resilience/continuity, not direct profitability).",
+      "name_ar": "التحول الرقمي والاقتصاد الرقمي"
+    },
+    {
+      "code": "T15",
+      "name_en": "ERP + AI Integration",
+      "category": "Continuity",
+      "primary_refs": [
+        45
+      ],
+      "secondary_refs": [
+        56
+      ],
+      "note": "Renumbered from T20. JUDGMENT CALL: 'Strategic' -> 'Continuity'. Absorbed orphan R56 (AI in ERP + Enterprise Architecture) as secondary evidence -- same topic, different framing. Kept separate from T14 because this is system-level integration, not firm-level strategy.",
+      "name_ar": "دمج الذكاء الاصطناعي مع ERP"
+    },
+    {
+      "code": "T16",
+      "name_en": "Optimization + Digital Warehousing",
+      "category": "Cost",
+      "primary_refs": [
+        46
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T21. JUDGMENT CALL: 'Operational' -> 'Cost'.",
+      "name_ar": "التحسين وإدارة المستودعات الرقمية"
+    },
+    {
+      "code": "T17",
+      "name_en": "AI Capability Assessment / Data Culture",
+      "category": "Governance",
+      "primary_refs": [
+        47
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T22.",
+      "name_ar": "تقييم القدرات الرقمية وثقافة البيانات"
+    },
+    {
+      "code": "T18",
+      "name_en": "Green / Sustainable Transformation Strategy",
+      "category": "Sustainability",
+      "primary_refs": [
+        40
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T16. Kept distinct from T20/T21/T22 below -- this is general firm-level green strategy, not disclosure, innovation, or governance specifically.",
+      "name_ar": "التحول الأخضر"
+    },
+    {
+      "code": "T19",
+      "name_en": "Sustainability Accounting",
+      "category": "Sustainability",
+      "primary_refs": [
+        41,
+        43
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T17.",
+      "name_ar": "محاسبة الاستدامة"
+    },
+    {
+      "code": "T20",
+      "name_en": "Environmental Accounting",
+      "category": "Sustainability",
+      "primary_refs": [
+        42
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T18.",
+      "name_ar": "المحاسبة البيئية"
+    },
+    {
+      "code": "T21",
+      "name_en": "Sustainability Disclosure Reporting",
+      "category": "Governance",
+      "primary_refs": [
+        44
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T19. JUDGMENT CALL: 'Sustainability' -> 'Governance' (disclosure/reporting is an accountability mechanism, distinct from the sustainability activity itself -- resolves overlap with T18/T22/T25).",
+      "name_ar": "الإفصاح عن الاستدامة"
+    },
+    {
+      "code": "T22",
+      "name_en": "Sustainable Development Goals (SDG) Implementation & Reporting",
+      "category": "Governance",
+      "primary_refs": [
+        48
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T23. JUDGMENT CALL: 'Sustainability' -> 'Governance' (SDG implementation here is policy/compliance-driven, distinguishing it from T18's general strategy and T24's innovation focus).",
+      "name_ar": "تنفيذ أهداف التنمية المستدامة بالذكاء الاصطناعي"
+    },
+    {
+      "code": "T23",
+      "name_en": "Green Technology & Eco-Innovation",
+      "category": "Sustainability",
+      "primary_refs": [
+        49
+      ],
+      "secondary_refs": [
+        15
+      ],
+      "note": "Renumbered from T24. Absorbed orphan R15 (AI+Energy Transition) as secondary evidence -- both are innovation/technology-driven, distinct from T18's general strategy.",
+      "name_ar": "الابتكار البيئي والتقنيات الخضراء"
+    },
+    {
+      "code": "T24",
+      "name_en": "AI + Corporate Environmental Governance",
+      "category": "Governance",
+      "primary_refs": [
+        50
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T25. Kept in Governance (was already there) -- oversight/accountability mechanism, distinct from T18/T23.",
+      "name_ar": "الحوكمة البيئية للشركات بالذكاء الاصطناعي"
+    },
+    {
+      "code": "T25",
+      "name_en": "AI + Carbon Emissions / Carbon Neutrality Accounting",
+      "category": "Sustainability",
+      "primary_refs": [
+        6,
+        51
+      ],
+      "secondary_refs": [
+        11
+      ],
+      "note": "Renumbered from T26. Absorbed orphan R11 (SCM+Negative Emissions) as secondary evidence -- same carbon-accounting construct.",
+      "name_ar": "محاسبة الكربون والحياد الكربوني"
+    },
+    {
+      "code": "T26",
+      "name_en": "AI-Enabled Supply Chain Resilience & Agility",
+      "category": "Continuity",
+      "primary_refs": [
+        9,
+        12,
+        52
+      ],
+      "secondary_refs": [
+        10
+      ],
+      "note": "Renumbered from T27. Absorbed orphan R10 (AI+SCM Systematic Review) as secondary/background evidence.",
+      "name_ar": "مرونة ورشاقة سلسلة التوريد بالذكاء الاصطناعي"
+    },
+    {
+      "code": "T27",
+      "name_en": "AI Decision-Making Framework for Sustainable Digital SCM",
+      "category": "Continuity",
+      "primary_refs": [
+        53
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T28.",
+      "name_ar": "إطار اتخاذ القرار الذكي لسلسلة التوريد الرقمية المستدامة"
+    },
+    {
+      "code": "T28",
+      "name_en": "AI-ESG Integrated Performance Assessment",
+      "category": "Sustainability",
+      "primary_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T29.",
+      "name_ar": "تقييم الأداء المتكامل للذكاء الاصطناعي والحوكمة البيئية والاجتماعية"
+    },
+    {
+      "code": "T29",
+      "name_en": "Predictive Analytics & XAI for Risk/ESG Forecasting",
+      "category": "Governance",
+      "primary_refs": [
+        13,
+        14
+      ],
+      "secondary_refs": [],
+      "note": "Renumbered from T30.",
+      "name_ar": "التحليلات التنبؤية والذكاء الاصطناعي القابل للتفسير للمخاطر والحوكمة"
+    }
+  ],
+  "_meta": {
+    "source_frozen": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json",
+    "source_frozen_sha256": "a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14",
+    "techniques_total": 29,
+    "wrapper": "techniques"
+  }
+}

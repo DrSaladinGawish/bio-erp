@@ -1,0 +1,28 @@
+{
+  "release": "core-v1.0-seed",
+  "files": {
+    "concepts.json": {
+      "bytes": 134494,
+      "sha256": "6eb4546a55f04a95b27fc8b10ab96905421d769410967fa7ef6d9890bfdabea2"
+    },
+    "diagnostic_questions_29_techniques.json": {
+      "bytes": 35750,
+      "sha256": "d22c81416b604327779cdb608d07192b7e51ab8580928499311dfe28e05046d1"
+    },
+    "techniques.json": {
+      "bytes": 11782,
+      "sha256": "cb2e78bb5f73048b439fab9b8a7403f4f4b4a2bd007dff2feba5cdb005a298e8"
+    },
+    "metadata.json": {
+      "bytes": 1578,
+      "sha256": "387566660043d4ffbb8f02f036d4d467227780ecde3a63457adb5170f797c191"
+    }
+  },
+  "node_counts": {
+    "techniques": 29,
+    "concepts": 251,
+    "questions": 145,
+    "rules": 0,
+    "follow_ups": 0
+  }
+}
