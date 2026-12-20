@@ -24,6 +24,8 @@ from pydantic import BaseModel, Field
 from app.services.scm_evidence_bridge import (
     DataQualityReport,
     TechniqueEvidence,
+    _blank_names,
+    _no_data_missing,
     collect_all_evidence,
     run_data_quality_audit,
 )
@@ -181,6 +183,20 @@ def data_quality_audit(request: DataQualityAuditRequest):
     Returns a DataQualityReport with an overall quality score (0–100).
     Score >= threshold (default 75) = PASS.
     """
+    # G9 route-level guard (owner decision R6-1 = A): an empty/blank harvest
+    # is a missing input, never a perfect ledger. Reuses the bridge helpers.
+    missing = _blank_names(
+        (
+            ("accounts", request.accounts),
+            ("transactions", request.transactions),
+            ("journal_entries", request.journal_entries),
+        )
+    )
+    if missing:
+        raise HTTPException(
+            status_code=422,
+            detail=_no_data_missing("T12", missing).thesis_note,
+        )
     try:
         return run_data_quality_audit(
             accounts=request.accounts,
