@@ -228,5 +228,14 @@ app/organs/incentivehouse_organ/validator.py
 app/organs/incentivehouse_organ/verify_*.py
 app/organs/incentivehouse_organ/~$*
 
-# TLS private material — never commit
+# TLS private material ï¿½ never commit
 *.pem
+.env*
+!.env.example
+
+*.xlsx
+*.xlsm
+*.rar
+*.exe
+*.db
+scm_demo_output/

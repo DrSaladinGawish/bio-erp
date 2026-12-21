@@ -1,0 +1,386 @@
+{
+  "_title": "Diagnostic Questions for 29 SCM Cost Management Techniques",
+  "_purpose": "Each question set helps diagnose whether a company should adopt a specific technique. Questions are mapped to GT categories (Causal, Contextual, Strategies, Intervening, Outcomes).",
+  "_usage": "Ask these questions to the company. Affirmative answers indicate the technique is relevant. Combine with inference engine scores for final recommendation.",
+  "_version": "1.0",
+  "_date": "2026-08-19",
+  "diagnostic_questions": {
+    "T01": {
+      "technique": "Activity-Based Costing (ABC)",
+      "category": "Cost",
+      "questions": [
+        {"id": "T01-Q1", "text": "Does your company produce multiple products/services with significantly different resource consumption patterns?", "paradigm": "Causal", "concept_ids": ["C001", "C015"]},
+        {"id": "T01-Q2", "text": "Are your current overhead allocation methods based on simple volume measures (e.g., direct labor hours) that may distort product costs?", "paradigm": "Causal", "concept_ids": ["C008", "C022"]},
+        {"id": "T01-Q3", "text": "Do you have an ERP system that can capture activity-level data across departments?", "paradigm": "Contextual", "concept_ids": ["C060", "C075"]},
+        {"id": "T01-Q4", "text": "Is your management willing to invest in reclassifying cost drivers and retraining staff?", "paradigm": "Intervening", "concept_ids": ["C170", "C185"]},
+        {"id": "T01-Q5", "text": "Do you need more accurate product/service costing to support pricing and profitability decisions?", "paradigm": "Outcomes", "concept_ids": ["C200", "C215"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Product diversity", "Overhead distortion", "ERP readiness", "Management commitment"]
+    },
+    "T02": {
+      "technique": "Value Chain Analysis",
+      "category": "Cost",
+      "questions": [
+        {"id": "T02-Q1", "text": "Do you understand which activities in your value chain create the most cost vs. the most value for customers?", "paradigm": "Causal", "concept_ids": ["C003", "C018"]},
+        {"id": "T02-Q2", "text": "Are there activities in your operations that consume resources but do not contribute to customer value?", "paradigm": "Causal", "concept_ids": ["C010", "C025"]},
+        {"id": "T02-Q3", "text": "Does your company have clear visibility across primary and support activities (inbound logistics, operations, outbound, marketing, service)?", "paradigm": "Contextual", "concept_ids": ["C062", "C078"]},
+        {"id": "T02-Q4", "text": "Are you considering outsourcing or restructuring any value chain activities?", "paradigm": "Strategies", "concept_ids": ["C115", "C130"]},
+        {"id": "T02-Q5", "text": "Do you need to identify competitive advantages or cost reduction opportunities across your entire operation?", "paradigm": "Outcomes", "concept_ids": ["C205", "C220"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Activity visibility", "Non-value-adding activities", "Strategic restructuring"]
+    },
+    "T03": {
+      "technique": "Target Costing",
+      "category": "Cost",
+      "questions": [
+        {"id": "T03-Q1", "text": "Does your company operate in a competitive market where prices are set by the market rather than by cost-plus?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T03-Q2", "text": "Is there a significant gap between your current product costs and the price customers are willing to pay?", "paradigm": "Causal", "concept_ids": ["C012", "C028"]},
+        {"id": "T03-Q3", "text": "Can your design and engineering teams collaborate with finance to set cost targets before production begins?", "paradigm": "Contextual", "concept_ids": ["C065", "C080"]},
+        {"id": "T03-Q4", "text": "Are you willing to redesign products or processes to meet target costs?", "paradigm": "Intervening", "concept_ids": ["C172", "C188"]},
+        {"id": "T03-Q5", "text": "Do you want to achieve profitability goals while maintaining competitive pricing?", "paradigm": "Outcomes", "concept_ids": ["C208", "C225"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Market-driven pricing", "Cost-price gap", "Cross-functional design"]
+    },
+    "T04": {
+      "technique": "Strategic Cost Management (general)",
+      "category": "Cost",
+      "questions": [
+        {"id": "T04-Q1", "text": "Is your cost management approach primarily reactive (tracking actual vs. budget) rather than proactive and strategic?", "paradigm": "Causal", "concept_ids": ["C002", "C016"]},
+        {"id": "T04-Q2", "text": "Do you lack a unified framework that connects cost management decisions to your overall business strategy?", "paradigm": "Causal", "concept_ids": ["C009", "C024"]},
+        {"id": "T04-Q3", "text": "Does your company face competitive pressure to reduce costs while maintaining quality and innovation?", "paradigm": "Contextual", "concept_ids": ["C058", "C073"]},
+        {"id": "T04-Q4", "text": "Are you considering integrating multiple cost management tools (ABC, target costing, value chain) into a coherent strategy?", "paradigm": "Strategies", "concept_ids": ["C118", "C135"]},
+        {"id": "T04-Q5", "text": "Do you want cost management to become a source of sustainable competitive advantage?", "paradigm": "Outcomes", "concept_ids": ["C202", "C218"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Reactive cost management", "Lack of strategic integration", "Competitive pressure"]
+    },
+    "T05": {
+      "technique": "Operations Research: LP / PERT / Monte Carlo",
+      "category": "Cost",
+      "questions": [
+        {"id": "T05-Q1", "text": "Do you face complex resource allocation problems with multiple constraints (budget, capacity, labor, materials)?", "paradigm": "Causal", "concept_ids": ["C007", "C021"]},
+        {"id": "T05-Q2", "text": "Are project timelines difficult to predict due to uncertainty in task durations or dependencies?", "paradigm": "Causal", "concept_ids": ["C014", "C030"]},
+        {"id": "T05-Q3", "text": "Do you have quantitative data (historical costs, demand patterns, production rates) that could feed optimization models?", "paradigm": "Contextual", "concept_ids": ["C068", "C085"]},
+        {"id": "T05-Q4", "text": "Is your team trained in or willing to learn quantitative methods (linear programming, simulation, network analysis)?", "paradigm": "Intervening", "concept_ids": ["C175", "C190"]},
+        {"id": "T05-Q5", "text": "Do you need to optimize production schedules, inventory levels, or supply chain routes to reduce costs?", "paradigm": "Outcomes", "concept_ids": ["C210", "C228"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Complex constraints", "Uncertain timelines", "Quantitative data availability"]
+    },
+    "T06": {
+      "technique": "ERP-Enabled Financial Performance",
+      "category": "Profitability",
+      "questions": [
+        {"id": "T06-Q1", "text": "Does your company currently use an ERP system for financial management?", "paradigm": "Contextual", "concept_ids": ["C060", "C075"]},
+        {"id": "T06-Q2", "text": "Are financial reports generated manually or with significant delays from ERP data?", "paradigm": "Causal", "concept_ids": ["C006", "C019"]},
+        {"id": "T06-Q3", "text": "Is there a gap between ERP financial data and actual decision-making needs (e.g., lack of dashboards, analytics)?", "paradigm": "Causal", "concept_ids": ["C011", "C026"]},
+        {"id": "T06-Q4", "text": "Are you planning to integrate ERP financial modules with advanced analytics or AI?", "paradigm": "Strategies", "concept_ids": ["C120", "C138"]},
+        {"id": "T06-Q5", "text": "Do you want real-time financial visibility to improve profitability decisions?", "paradigm": "Outcomes", "concept_ids": ["C212", "C230"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["ERP exists", "Reporting delays", "Analytics gap"]
+    },
+    "T07": {
+      "technique": "ERP + Sustainable Competitive Advantage",
+      "category": "Profitability",
+      "questions": [
+        {"id": "T07-Q1", "text": "Is your ERP system primarily used for transaction processing rather than strategic decision support?", "paradigm": "Causal", "concept_ids": ["C004", "C017"]},
+        {"id": "T07-Q2", "text": "Do competitors leverage technology more effectively to gain cost or differentiation advantages?", "paradigm": "Causal", "concept_ids": ["C013", "C029"]},
+        {"id": "T07-Q3", "text": "Does your organization have the digital infrastructure (ERP, data warehouse, BI tools) to support advanced analytics?", "paradigm": "Contextual", "concept_ids": ["C070", "C088"]},
+        {"id": "T07-Q4", "text": "Are you willing to invest in ERP customization or modules that align with your competitive strategy?", "paradigm": "Intervening", "concept_ids": ["C178", "C192"]},
+        {"id": "T07-Q5", "text": "Do you want to transform ERP from a cost center into a source of sustainable competitive advantage?", "paradigm": "Outcomes", "concept_ids": ["C215", "C232"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["ERP underutilized", "Competitor technology gap", "Strategic ERP investment willingness"]
+    },
+    "T08": {
+      "technique": "Continuous Auditing (ERP-based)",
+      "category": "Governance",
+      "questions": [
+        {"id": "T08-Q1", "text": "Are your current audits periodic (quarterly/annual) and unable to catch errors in real-time?", "paradigm": "Causal", "concept_ids": ["C016", "C032"]},
+        {"id": "T08-Q2", "text": "Do you experience compliance issues or financial misstatements that auditing fails to detect promptly?", "paradigm": "Causal", "concept_ids": ["C022", "C035"]},
+        {"id": "T08-Q3", "text": "Does your ERP system generate sufficient transaction-level data for automated monitoring?", "paradigm": "Contextual", "concept_ids": ["C063", "C082"]},
+        {"id": "T08-Q4", "text": "Is there organizational willingness to implement automated audit rules and exception-based reporting?", "paradigm": "Intervening", "concept_ids": ["C180", "C193"]},
+        {"id": "T08-Q5", "text": "Do you want to shift from reactive auditing to proactive, continuous monitoring of financial transactions?", "paradigm": "Outcomes", "concept_ids": ["C218", "C235"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Periodic audit gaps", "ERP transaction data", "Compliance needs"]
+    },
+    "T09": {
+      "technique": "AI-Driven Cost Management Strategies",
+      "category": "Cost",
+      "questions": [
+        {"id": "T09-Q1", "text": "Do you have large volumes of cost data (invoices, purchase orders, production costs) that are difficult to analyze manually?", "paradigm": "Causal", "concept_ids": ["C008", "C023"]},
+        {"id": "T09-Q2", "text": "Are cost anomalies or inefficiencies discovered only after significant losses have occurred?", "paradigm": "Causal", "concept_ids": ["C015", "C031"]},
+        {"id": "T09-Q3", "text": "Does your company have access to AI/ML tools or data science capabilities?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T09-Q4", "text": "Are you willing to invest in AI infrastructure and talent to automate cost analysis?", "paradigm": "Intervening", "concept_ids": ["C182", "C195"]},
+        {"id": "T09-Q5", "text": "Do you want AI to provide predictive cost insights rather than just historical reporting?", "paradigm": "Outcomes", "concept_ids": ["C220", "C238"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Big data volume", "Late detection", "AI readiness"]
+    },
+    "T10": {
+      "technique": "AI + Government Budgeting & Auditing",
+      "category": "Governance",
+      "questions": [
+        {"id": "T10-Q1", "text": "Is your organization a government entity or public sector organization?", "paradigm": "Contextual", "concept_ids": ["C058", "C073"]},
+        {"id": "T10-Q2", "text": "Are government budget processes slow, opaque, or prone to overrun?", "paradigm": "Causal", "concept_ids": ["C010", "C027"]},
+        {"id": "T10-Q3", "text": "Is there pressure to increase transparency and accountability in public spending?", "paradigm": "Causal", "concept_ids": ["C018", "C033"]},
+        {"id": "T10-Q4", "text": "Does the government entity have digital infrastructure (e-governance platforms, ERP) that could support AI?", "paradigm": "Contextual", "concept_ids": ["C075", "C092"]},
+        {"id": "T10-Q5", "text": "Do you want AI to automate budget monitoring, detect fraud, and improve audit efficiency?", "paradigm": "Outcomes", "concept_ids": ["C222", "C240"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Public sector", "Budget opacity", "Transparency pressure"]
+    },
+    "T11": {
+      "technique": "Accounting Information Systems (AIS) Design",
+      "category": "Governance",
+      "questions": [
+        {"id": "T11-Q1", "text": "Is your current accounting system fragmented across multiple disconnected software tools?", "paradigm": "Causal", "concept_ids": ["C006", "C020"]},
+        {"id": "T11-Q2", "text": "Do you experience data integrity issues (duplicate entries, inconsistencies) in your accounting records?", "paradigm": "Causal", "concept_ids": ["C012", "C028"]},
+        {"id": "T11-Q3", "text": "Is your accounting system unable to scale with business growth or regulatory changes?", "paradigm": "Contextual", "concept_ids": ["C065", "C080"]},
+        {"id": "T11-Q4", "text": "Are you planning a major system redesign or ERP implementation?", "paradigm": "Strategies", "concept_ids": ["C122", "C140"]},
+        {"id": "T11-Q5", "text": "Do you want an AIS design that integrates financial, managerial, and tax accounting seamlessly?", "paradigm": "Outcomes", "concept_ids": ["C225", "C242"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["System fragmentation", "Data integrity issues", "Scalability limits"]
+    },
+    "T12": {
+      "technique": "ERP + Accounting Information Quality",
+      "category": "Governance",
+      "questions": [
+        {"id": "T12-Q1", "text": "Are your financial reports from ERP frequently questioned for accuracy or completeness?", "paradigm": "Causal", "concept_ids": ["C014", "C030"]},
+        {"id": "T12-Q2", "text": "Do different departments produce conflicting financial figures from the same ERP system?", "paradigm": "Causal", "concept_ids": ["C019", "C034"]},
+        {"id": "T12-Q3", "text": "Does your ERP system have robust data validation, reconciliation, and quality control mechanisms?", "paradigm": "Contextual", "concept_ids": ["C068", "C085"]},
+        {"id": "T12-Q4", "text": "Are you willing to implement data governance policies and master data management in ERP?", "paradigm": "Intervening", "concept_ids": ["C184", "C196"]},
+        {"id": "T12-Q5", "text": "Do you want ERP-generated accounting information to meet the highest quality standards for decision-making?", "paradigm": "Outcomes", "concept_ids": ["C228", "C245"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Report accuracy issues", "Departmental conflicts", "Data governance gaps"]
+    },
+    "T13": {
+      "technique": "Balanced Scorecard (BSC) Performance Management",
+      "category": "Governance",
+      "questions": [
+        {"id": "T13-Q1", "text": "Does your organization measure performance primarily through financial metrics, ignoring non-financial indicators?", "paradigm": "Causal", "concept_ids": ["C011", "C026"]},
+        {"id": "T13-Q2", "text": "Is there a disconnect between your strategy and your performance measurement system?", "paradigm": "Causal", "concept_ids": ["C017", "C032"]},
+        {"id": "T13-Q3", "text": "Does your organization operate across multiple perspectives (financial, customer, internal processes, learning & growth)?", "paradigm": "Contextual", "concept_ids": ["C070", "C088"]},
+        {"id": "T13-Q4", "text": "Are you willing to invest in BSC software or ERP BSC modules and train managers on balanced performance?", "paradigm": "Intervening", "concept_ids": ["C186", "C197"]},
+        {"id": "T13-Q5", "text": "Do you want to link strategy execution to measurable KPIs across all organizational levels?", "paradigm": "Outcomes", "concept_ids": ["C230", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Financial-only metrics", "Strategy-measurement disconnect", "Multi-perspective need"]
+    },
+    "T14": {
+      "technique": "Digital Transformation & Digital Economy Integration",
+      "category": "Continuity",
+      "questions": [
+        {"id": "T14-Q1", "text": "Is your company's competitive environment being disrupted by digital-native competitors?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T14-Q2", "text": "Are your core business processes still paper-based or relying on manual data entry?", "paradigm": "Causal", "concept_ids": ["C010", "C025"]},
+        {"id": "T14-Q3", "text": "Does your industry face digital economy pressures (e-commerce, digital payments, cloud services)?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T14-Q4", "text": "Is there executive sponsorship and budget for a multi-year digital transformation roadmap?", "paradigm": "Intervening", "concept_ids": ["C168", "C185"]},
+        {"id": "T14-Q5", "text": "Do you want digital transformation to ensure business continuity and resilience?", "paradigm": "Outcomes", "concept_ids": ["C235", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Digital disruption", "Manual processes", "Executive sponsorship"]
+    },
+    "T15": {
+      "technique": "ERP + AI Integration",
+      "category": "Continuity",
+      "questions": [
+        {"id": "T15-Q1", "text": "Does your ERP system generate large volumes of data that are underutilized for decision-making?", "paradigm": "Causal", "concept_ids": ["C007", "C022"]},
+        {"id": "T15-Q2", "text": "Are ERP reports retrospective and unable to provide predictive or prescriptive insights?", "paradigm": "Causal", "concept_ids": ["C013", "C029"]},
+        {"id": "T15-Q3", "text": "Does your organization have AI/ML capabilities (talent, infrastructure, data science team)?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T15-Q4", "text": "Are you willing to invest in AI-ERP integration platforms (SAP HANA, Oracle AI, Microsoft Dynamics AI)?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T15-Q5", "text": "Do you want ERP to evolve from a system of record to a system of intelligence?", "paradigm": "Outcomes", "concept_ids": ["C238", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Underutilized ERP data", "Retrospective reports", "AI infrastructure"]
+    },
+    "T16": {
+      "technique": "Optimization + Digital Warehousing",
+      "category": "Cost",
+      "questions": [
+        {"id": "T16-Q1", "text": "Are your warehouse operations inefficient (high picking times, storage waste, order errors)?", "paradigm": "Causal", "concept_ids": ["C009", "C024"]},
+        {"id": "T16-Q2", "text": "Do you lack real-time visibility into inventory levels across multiple warehouse locations?", "paradigm": "Causal", "concept_ids": ["C016", "C031"]},
+        {"id": "T16-Q3", "text": "Are you implementing or considering warehouse management systems (WMS), IoT sensors, or robotics?", "paradigm": "Contextual", "concept_ids": ["C075", "C092"]},
+        {"id": "T16-Q4", "text": "Is there willingness to invest in warehouse automation and optimization algorithms?", "paradigm": "Intervening", "concept_ids": ["C190", "C195"]},
+        {"id": "T16-Q5", "text": "Do you want to reduce warehousing costs while improving order fulfillment speed and accuracy?", "paradigm": "Outcomes", "concept_ids": ["C240", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Warehouse inefficiency", "No real-time visibility", "Automation willingness"]
+    },
+    "T17": {
+      "technique": "AI Capability Assessment / Data Culture",
+      "category": "Governance",
+      "questions": [
+        {"id": "T17-Q1", "text": "Is your organization unsure about its current AI readiness (skills, data, infrastructure)?", "paradigm": "Causal", "concept_ids": ["C018", "C033"]},
+        {"id": "T17-Q2", "text": "Do employees resist data-driven decision-making or distrust AI-generated insights?", "paradigm": "Causal", "concept_ids": ["C023", "C038"]},
+        {"id": "T17-Q3", "text": "Does your organization have data scattered across silos with no unified data governance?", "paradigm": "Contextual", "concept_ids": ["C068", "C085"]},
+        {"id": "T17-Q4", "text": "Are you planning to develop a data literacy program or AI center of excellence?", "paradigm": "Strategies", "concept_ids": ["C142", "C155"]},
+        {"id": "T17-Q5", "text": "Do you want to build organizational capabilities that sustain AI adoption over the long term?", "paradigm": "Outcomes", "concept_ids": ["C242", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["AI readiness unknown", "Data culture resistance", "Siloed data"]
+    },
+    "T18": {
+      "technique": "Green / Sustainable Transformation Strategy",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T18-Q1", "text": "Is your company facing increasing regulatory pressure for environmental compliance (carbon taxes, emissions standards)?", "paradigm": "Causal", "concept_ids": ["C001", "C015"]},
+        {"id": "T18-Q2", "text": "Are customers, investors, or stakeholders demanding sustainability commitments?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T18-Q3", "text": "Does your organization operate in an industry with significant environmental footprint (manufacturing, energy, logistics)?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T18-Q4", "text": "Is there executive commitment to integrate sustainability into core business strategy?", "paradigm": "Intervening", "concept_ids": ["C168", "C185"]},
+        {"id": "T18-Q5", "text": "Do you want sustainability to drive innovation, cost savings, and long-term value creation?", "paradigm": "Outcomes", "concept_ids": ["C245", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Regulatory pressure", "Stakeholder demand", "Executive commitment"]
+    },
+    "T19": {
+      "technique": "Sustainability Accounting",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T19-Q1", "text": "Does your company lack a systematic way to measure and report environmental and social impacts?", "paradigm": "Causal", "concept_ids": ["C003", "C018"]},
+        {"id": "T19-Q2", "text": "Are sustainability costs and benefits invisible in your current accounting system?", "paradigm": "Causal", "concept_ids": ["C009", "C024"]},
+        {"id": "T19-Q3", "text": "Are you subject to sustainability reporting frameworks (GRI, SASB, CDP, TCFD)?", "paradigm": "Contextual", "concept_ids": ["C062", "C078"]},
+        {"id": "T19-Q4", "text": "Are you willing to implement sustainability accounting modules or hire sustainability reporting specialists?", "paradigm": "Intervening", "concept_ids": ["C190", "C195"]},
+        {"id": "T19-Q5", "text": "Do you want to quantify the financial impact of sustainability initiatives for stakeholder communication?", "paradigm": "Outcomes", "concept_ids": ["C245", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["No sustainability measurement", "Reporting framework requirements", "Financial impact quantification"]
+    },
+    "T20": {
+      "technique": "Environmental Accounting",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T20-Q1", "text": "Does your organization incur environmental costs (waste disposal, emissions, remediation) that are not tracked separately?", "paradigm": "Causal", "concept_ids": ["C002", "C016"]},
+        {"id": "T20-Q2", "text": "Are environmental liabilities hidden within general overhead costs?", "paradigm": "Causal", "concept_ids": ["C008", "C022"]},
+        {"id": "T20-Q3", "text": "Does your industry have specific environmental accounting requirements (e.g., mining, oil & gas, chemicals)?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T20-Q4", "text": "Are you willing to implement environmental management accounting (EMA) systems?", "paradigm": "Intervening", "concept_ids": ["C190", "C195"]},
+        {"id": "T20-Q5", "text": "Do you want to identify cost savings from environmental improvements and quantify environmental liabilities?", "paradigm": "Outcomes", "concept_ids": ["C240", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Untracked environmental costs", "Hidden liabilities", "Industry requirements"]
+    },
+    "T21": {
+      "technique": "Sustainability Disclosure Reporting",
+      "category": "Governance",
+      "questions": [
+        {"id": "T21-Q1", "text": "Is your company required or pressured to publish sustainability/ESG reports?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T21-Q2", "text": "Do you currently lack standardized sustainability disclosure processes?", "paradigm": "Causal", "concept_ids": ["C012", "C028"]},
+        {"id": "T21-Q3", "text": "Are you subject to ESG rating agencies or institutional investor scrutiny?", "paradigm": "Contextual", "concept_ids": ["C062", "C078"]},
+        {"id": "T21-Q4", "text": "Are you willing to implement GRI, SASB, ISSB, or TCFD reporting frameworks?", "paradigm": "Strategies", "concept_ids": ["C145", "C158"]},
+        {"id": "T21-Q5", "text": "Do you want transparent, auditable sustainability disclosures that build stakeholder trust?", "paradigm": "Outcomes", "concept_ids": ["C242", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Reporting requirements", "No standard process", "ESG rating exposure"]
+    },
+    "T22": {
+      "technique": "SDG Implementation & Reporting",
+      "category": "Governance",
+      "questions": [
+        {"id": "T22-Q1", "text": "Has your organization made public commitments to the UN Sustainable Development Goals?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T22-Q2", "text": "Do you lack a framework to map your business activities to specific SDGs?", "paradigm": "Causal", "concept_ids": ["C017", "C032"]},
+        {"id": "T22-Q3", "text": "Are you a higher education institution, NGO, or government entity working on SDG implementation?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T22-Q4", "text": "Are you willing to invest in AI-driven SDG tracking and reporting tools?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T22-Q5", "text": "Do you want to demonstrate measurable SDG contributions to funders, regulators, and the public?", "paradigm": "Outcomes", "concept_ids": ["C245", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["SDG commitments", "No mapping framework", "Accountability pressure"]
+    },
+    "T23": {
+      "technique": "Green Technology & Eco-Innovation",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T23-Q1", "text": "Is your organization investing in or considering green technology adoption (renewable energy, clean manufacturing)?", "paradigm": "Causal", "concept_ids": ["C001", "C015"]},
+        {"id": "T23-Q2", "text": "Do you face pressure to reduce your environmental footprint through technological innovation?", "paradigm": "Causal", "concept_ids": ["C005", "C020"]},
+        {"id": "T23-Q3", "text": "Does your industry have access to green technology incentives (tax credits, grants, subsidies)?", "paradigm": "Contextual", "concept_ids": ["C058", "C073"]},
+        {"id": "T23-Q4", "text": "Are you willing to invest in R&D for eco-innovation or partner with green technology providers?", "paradigm": "Intervening", "concept_ids": ["C175", "C190"]},
+        {"id": "T23-Q5", "text": "Do you want green innovation to simultaneously reduce costs and environmental impact?", "paradigm": "Outcomes", "concept_ids": ["C240", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Green tech adoption", "Environmental pressure", "Incentive availability"]
+    },
+    "T24": {
+      "technique": "AI + Corporate Environmental Governance",
+      "category": "Governance",
+      "questions": [
+        {"id": "T24-Q1", "text": "Does your company lack systematic oversight mechanisms for environmental performance?", "paradigm": "Causal", "concept_ids": ["C003", "C018"]},
+        {"id": "T24-Q2", "text": "Are environmental compliance failures discovered too late to prevent penalties or reputational damage?", "paradigm": "Causal", "concept_ids": ["C015", "C031"]},
+        {"id": "T24-Q3", "text": "Does your organization have environmental data (emissions, waste, water) from IoT sensors or monitoring systems?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T24-Q4", "text": "Are you willing to implement AI-driven environmental monitoring and governance dashboards?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T24-Q5", "text": "Do you want AI to provide real-time environmental governance insights and automated compliance alerts?", "paradigm": "Outcomes", "concept_ids": ["C242", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["No systematic oversight", "Late compliance detection", "Environmental data available"]
+    },
+    "T25": {
+      "technique": "AI + Carbon Emissions / Carbon Neutrality Accounting",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T25-Q1", "text": "Does your organization need to track, measure, and report carbon emissions (Scope 1, 2, 3)?", "paradigm": "Causal", "concept_ids": ["C001", "C015"]},
+        {"id": "T25-Q2", "text": "Are carbon accounting processes manual, error-prone, or unable to handle supply chain emissions?", "paradigm": "Causal", "concept_ids": ["C008", "C023"]},
+        {"id": "T25-Q3", "text": "Has your company committed to net-zero or carbon neutrality targets?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T25-Q4", "text": "Are you willing to invest in AI-powered carbon accounting platforms?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T25-Q5", "text": "Do you want AI to automate carbon footprint calculation and identify reduction opportunities?", "paradigm": "Outcomes", "concept_ids": ["C240", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Carbon tracking need", "Manual processes", "Net-zero commitment"]
+    },
+    "T26": {
+      "technique": "AI-Enabled Supply Chain Resilience & Agility",
+      "category": "Continuity",
+      "questions": [
+        {"id": "T26-Q1", "text": "Has your supply chain experienced significant disruptions (pandemic, geopolitical, natural disasters)?", "paradigm": "Causal", "concept_ids": ["C001", "C015"]},
+        {"id": "T26-Q2", "text": "Do you lack real-time visibility into supply chain risks and supplier performance?", "paradigm": "Causal", "concept_ids": ["C010", "C025"]},
+        {"id": "T26-Q3", "text": "Does your supply chain span multiple countries or regions with varying risk profiles?", "paradigm": "Contextual", "concept_ids": ["C055", "C070"]},
+        {"id": "T26-Q4", "text": "Are you willing to implement AI-based supply chain risk monitoring and predictive analytics?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T26-Q5", "text": "Do you want AI to predict disruptions and recommend mitigation strategies in real-time?", "paradigm": "Outcomes", "concept_ids": ["C235", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Disruption history", "No real-time visibility", "Global supply chain"]
+    },
+    "T27": {
+      "technique": "AI Decision-Making Framework for Sustainable Digital SCM",
+      "category": "Continuity",
+      "questions": [
+        {"id": "T27-Q1", "text": "Does your supply chain decision-making rely on intuition rather than data-driven frameworks?", "paradigm": "Causal", "concept_ids": ["C011", "C026"]},
+        {"id": "T27-Q2", "text": "Is there a gap between your sustainability goals and your supply chain operations?", "paradigm": "Causal", "concept_ids": ["C017", "C032"]},
+        {"id": "T27-Q3", "text": "Does your organization have digital supply chain capabilities (IoT, blockchain, cloud) that could support AI?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T27-Q4", "text": "Are you willing to develop or adopt a structured AI decision-making framework for SCM?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T27-Q5", "text": "Do you want AI to optimize supply chain decisions for both cost efficiency and sustainability?", "paradigm": "Outcomes", "concept_ids": ["C240", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Intuition-based decisions", "Sustainability-SC gap", "Digital SC capabilities"]
+    },
+    "T28": {
+      "technique": "AI-ESG Integrated Performance Assessment",
+      "category": "Sustainability",
+      "questions": [
+        {"id": "T28-Q1", "text": "Does your company struggle to integrate AI technology adoption with ESG performance measurement?", "paradigm": "Causal", "concept_ids": ["C003", "C018"]},
+        {"id": "T28-Q2", "text": "Are ESG ratings and AI impact assessed separately with no unified framework?", "paradigm": "Causal", "concept_ids": ["C012", "C028"]},
+        {"id": "T28-Q3", "text": "Does your organization have both AI adoption data and ESG reporting capabilities?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T28-Q4", "text": "Are you willing to implement an integrated AI-ESG performance dashboard?", "paradigm": "Intervening", "concept_ids": ["C188", "C195"]},
+        {"id": "T28-Q5", "text": "Do you want to demonstrate how AI adoption improves your overall ESG performance?", "paradigm": "Outcomes", "concept_ids": ["C245", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["AI-ESG disconnect", "No unified framework", "Both data streams exist"]
+    },
+    "T29": {
+      "technique": "Predictive Analytics & XAI for Risk/ESG Forecasting",
+      "category": "Governance",
+      "questions": [
+        {"id": "T29-Q1", "text": "Does your organization face difficulty predicting ESG risks or compliance failures before they occur?", "paradigm": "Causal", "concept_ids": ["C014", "C030"]},
+        {"id": "T29-Q2", "text": "Are current risk assessment methods reactive rather than predictive?", "paradigm": "Causal", "concept_ids": ["C019", "C034"]},
+        {"id": "T29-Q3", "text": "Does your organization have sufficient historical data (financial, ESG, operational) to train predictive models?", "paradigm": "Contextual", "concept_ids": ["C072", "C090"]},
+        {"id": "T29-Q4", "text": "Is there demand for explainable AI (XAI) to make risk predictions transparent to regulators and stakeholders?", "paradigm": "Intervening", "concept_ids": ["C182", "C195"]},
+        {"id": "T29-Q5", "text": "Do you want predictive, explainable AI to forecast ESG risks and guide proactive governance?", "paradigm": "Outcomes", "concept_ids": ["C242", "C248"]}
+      ],
+      "minimum_affirmative": 3,
+      "key_indicators": ["Reactive risk assessment", "Historical data available", "XAI demand"]
+    }
+  }
+}

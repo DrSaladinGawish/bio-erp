@@ -1,0 +1,40 @@
+{
+  "deterministic": true,
+  "prepared_dir": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\prepared",
+  "engine_loader_contract": "EvidenceBackedInferenceEngine._load_json unwraps dict wrappers whose 'concepts'/'techniques' key holds the list",
+  "inputs": {
+    "seed_concepts": {
+      "path": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\seed_concepts_251_real.json",
+      "bytes": 114626,
+      "sha256": "50d1f794255405923490f5f23d3f5ad007e250c88bf5c4a121423b76959010ab"
+    },
+    "archive_concepts": {
+      "path": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\concepts_251_with_dimensions_ARCHIVE_AUTHORITATIVE.json",
+      "bytes": 77671,
+      "sha256": "23142606a0370edc2ce501a69b6d72475d5d92a7bf56037aa80376072c4b1262"
+    },
+    "frozen_list": {
+      "path": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\technique_list_T01_T29_frozen_v1.0.json",
+      "bytes": 12549,
+      "sha256": "a49e6c80737fe876616c10a3678424cb40d0a1bb1bd5b951184ac14ab1f4fd14"
+    }
+  },
+  "outputs": {
+    "concepts_json": {
+      "path": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\prepared\\concepts.json",
+      "bytes": 134494,
+      "sha256": "6eb4546a55f04a95b27fc8b10ab96905421d769410967fa7ef6d9890bfdabea2"
+    },
+    "techniques_json": {
+      "path": "D:\\WORD ASSIGENMENTS\\SCM_AI_Research\\prepared\\techniques.json",
+      "bytes": 11782,
+      "sha256": "cb2e78bb5f73048b439fab9b8a7403f4f4b4a2bd007dff2feba5cdb005a298e8"
+    }
+  },
+  "concepts_total": 251,
+  "concepts_with_business_dimension": 251,
+  "dropped": 0,
+  "null_dimension": 0,
+  "name_mismatch_count": 0,
+  "techniques_total": 29
+}

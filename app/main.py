@@ -498,6 +498,12 @@ from app.organs.ebuild_organ.sub_app import ebuild_app
 app.mount("/api/v1/ebuild", ebuild_app)
 
 # =============================================================================
+# SCM DIAGNOSIS ORGAN — Technique Registry (T01-T29), T04 Meta, T12 Data Quality
+# =============================================================================
+from app.organs.scm_diagnosis_organ.sub_app import scm_diagnosis_app
+app.mount("/api/v1/scm-diagnosis", scm_diagnosis_app)
+
+# =============================================================================
 # STRATEGIC MANAGEMENT CATEGORY ORGANS (20 categories)
 # =============================================================================
 # 1. Environmental Scanning & Analysis (10 techniques)
@@ -600,7 +606,7 @@ app.mount("/api/v1/sal", create_sales_app())
 app.mount("/api/v1/bnk", create_banking_treasury_app())
 # Stub module mounts (23)
 app.mount("/api/v1/ore", create_or_erp_app())
-app.mount("/api/v1/scm", create_scm_app())
+# /api/v1/scm is already mounted above at line 459 via scm_app (scm_organ) — duplicate removed
 app.mount("/api/v1/mte", create_multi_entity_app())
 app.mount("/api/v1/hsc", create_hs_code_app())
 app.mount("/api/v1/aic", create_ai_cortex_app())

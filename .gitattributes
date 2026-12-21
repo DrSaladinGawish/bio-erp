@@ -1,0 +1,15 @@
+# ---------------------------------------------------------------------------
+# Byte-exact preservation rules
+# ---------------------------------------------------------------------------
+# erp_architect.py is a frozen legacy artifact. Its sha256
+# (dfc515d8a1aac79fc310dd363bb022074c9130c2f7978ea47c2e9e59cad66afa) is part
+# of the SCM audit evidence chain, so git must not normalise its line endings.
+erp_architect.py -text
+
+# Generated thesis artifact: regenerated from the frozen technique list by
+# scripts/generate_technique_registry.py. Do not normalise; the drift gate
+# compares content, and reviewers diff it directly.
+app/organs/scm_diagnosis_organ/technique_registry.json -text
+run_scm_demo.bat text eol=crlf
+app/organs/scm_diagnosis_organ/core/data/* -text
+app/organs/scm_diagnosis_organ/frozen/* -text
