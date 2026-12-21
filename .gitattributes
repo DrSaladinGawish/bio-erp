@@ -10,3 +10,6 @@ erp_architect.py -text
 # scripts/generate_technique_registry.py. Do not normalise; the drift gate
 # compares content, and reviewers diff it directly.
 app/organs/scm_diagnosis_organ/technique_registry.json -text
+run_scm_demo.bat text eol=crlf
+app/organs/scm_diagnosis_organ/core/data/* -text
+app/organs/scm_diagnosis_organ/frozen/* -text
